@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Authors from './Authors.astro';
+import { doiUrl } from '../lib/format';
+interface Props { paper: CollectionEntry<'papers'>; showYear?: boolean }
+const { paper, showYear = false } = Astro.props;
+const p = paper.data;
+
+---
+<li class="entry" data-topics={p.topics.join('|')}>
+  <h3 class="entry-title"><a href={`/papers/${paper.id}/`}>{p.title}</a></h3>
+  <p class="entry-meta">
+    <Authors names={p.authors} />.{' '}
+    {p.venue && <><cite><i>{p.venue}</i></cite>{', '}</>}{p.type}{showYear && `, ${p.date.getUTCFullYear()}`}.
+  </p>
+  <p class="entry-links">
+    {p.pdf && <a href={p.pdf}>PDF</a>}
+    {p.doi && <a href={doiUrl(p.doi)}>DOI</a>}
+    {p.link && <a href={p.link}>Full report</a>}
+    {p.code && <a href={p.code}>Data and code</a>}
+  </p>
+</li>

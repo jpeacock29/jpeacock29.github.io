@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import PaperEntry from '../components/PaperEntry.astro';
+import TalkEntry from '../components/TalkEntry.astro';
+import WritingEntry from '../components/WritingEntry.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { byDateDesc } from '../lib/format';
+
+const site = (await getEntry('site', 'site'))!.data;
+const about = (await getEntry('pages', 'about'))!.data;
+const papers = (await getCollection('papers')).sort(byDateDesc);
+const featured = papers.filter((p) => p.data.featured);
+const selected = (featured.length ? featured : papers).slice(0, 5);
+const writing = (await getCollection('writing')).sort(byDateDesc).slice(0, 3);
+const talks = (await getCollection('talks')).sort(byDateDesc).slice(0, 3);
+---
+<Base>
+  <section class="hero" aria-label="Introduction">
+    {about.photo && <img class="hero-photo" src={about.photo} alt="Jacob R. Peacock" width="272" height="363" />}
+    <div class="hero-text">
+      <p>{site.intro}</p>
+      <div class="hero-links">
+        <a href={`mailto:${site.email}`}>Email me</a>
+        <a href={site.substack}>Read the newsletter</a>
+        {site.cv && <a href={site.cv}>CV (PDF)</a>}
+      </div>
+    </div>
+  </section>
+
+  {site.press.length > 0 && (
+    <section class="band">
+      <div class="label"><h2>Coverage</h2>Research featured in</div>
+      <div class="body wide press">
+        {site.press.map((p) => <a href={p.url} title={p.outlet}><img src={p.logo} alt={p.outlet} /></a>)}
+      </div>
+    </section>
+  )}
+
+  <section class="band">
+    <div class="label"><h2>Selected papers</h2></div>
+    <div class="body">
+      <ul class="entries">{selected.map((p) => <PaperEntry paper={p} showYear />)}</ul>
+      <p class="more"><a href="/papers/">All {papers.length} papers</a></p>
+    </div>
+  </section>
+
+  {writing.length > 0 && (
+    <section class="band">
+      <div class="label"><h2>Writing</h2></div>
+      <div class="body">
+        <ul class="entries">{writing.map((w) => <WritingEntry post={w} />)}</ul>
+        <p class="more"><a href="/writing/">All writing</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="band">
+    <div class="label"><h2>Talks</h2></div>
+    <div class="body">
+      <ul class="entries">{talks.map((t) => <TalkEntry talk={t} showYear />)}</ul>
+      <p class="more"><a href="/talks/">All talks</a></p>
+    </div>
+  </section>
+</Base>

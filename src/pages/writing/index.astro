@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import WritingEntry from '../../components/WritingEntry.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { byDateDesc, byYear } from '../../lib/format';
+const site = (await getEntry('site', 'site'))!.data;
+const posts = (await getCollection('writing')).sort(byDateDesc);
+---
+<Base title="Writing" description="Essays and posts by Jacob R. Peacock, including the Alternative Perspective newsletter.">
+  <section class="band first">
+    <div class="label"><h1 class="page-title">Writing</h1></div>
+    <div class="body">
+      <p class="entry-sub">Most of my writing first appears in my newsletter, <a href={site.substack}>Alternative Perspective</a>, and is copied here in full.</p>
+    </div>
+  </section>
+  {posts.length === 0 && (
+    <section class="band"><div class="label"></div><div class="body"><p>New posts appear here the day after they go out on Substack.</p></div></section>
+  )}
+  {byYear(posts).map(([year, items]) => (
+    <section class="year-group">
+      <h2 class="year">{year}</h2>
+      <ul class="entries">{items.map((p) => <WritingEntry post={p} />)}</ul>
+    </section>
+  ))}
+</Base>

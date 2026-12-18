@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PaperEntry from '../../components/PaperEntry.astro';
+import { getCollection } from 'astro:content';
+import { byDateDesc, byYear } from '../../lib/format';
+
+const papers = (await getCollection('papers')).sort(byDateDesc);
+const topics = [...new Set(papers.flatMap((p) => p.data.topics))].sort();
+---
+<Base title="Papers" description="Papers, reports and preregistrations by Jacob R. Peacock.">
+  <section class="band first">
+    <div class="label"><h1 class="page-title">Papers</h1><span data-count>{papers.length} papers</span></div>
+    <div class="body">
+      <div class="filters" role="group" aria-label="Filter by topic">
+        <button type="button" aria-pressed="true" data-topic="">All</button>
+        {topics.map((t) => <button type="button" aria-pressed="false" data-topic={t}>{t}</button>)}
+      </div>
+    </div>
+  </section>
+  {byYear(papers).map(([year, items]) => (
+    <section class="year-group" data-year>
+      <h2 class="year">{year}</h2>
+      <ul class="entries">{items.map((p) => <PaperEntry paper={p} />)}</ul>
+    </section>
+  ))}
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const count = document.querySelector('[data-count]')!;
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const topic = b.dataset.topic;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      let shown = 0;
+      document.querySelectorAll<HTMLElement>('[data-year]').forEach((group) => {
+        let groupShown = 0;
+        group.querySelectorAll<HTMLElement>('.entry').forEach((e) => {
+          const match = !topic || (e.dataset.topics ?? '').split('|').includes(topic);
+          e.hidden = !match;
+          if (match) groupShown++;
+        });
+        group.hidden = groupShown === 0;
+        shown += groupShown;
+      });
+      count.textContent = `${shown} ${shown === 1 ? 'paper' : 'papers'}`;
+    }),
+  );
+</script>

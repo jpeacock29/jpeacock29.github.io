@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmtDate } from '../lib/format';
+interface Props { post: CollectionEntry<'writing'>; showDate?: boolean }
+const { post, showDate = true } = Astro.props;
+const w = post.data;
+const href = w.external && w.url ? w.url : `/writing/${post.id}/`;
+---
+<li class="entry">
+  <h3 class="entry-title"><a href={href}>{w.title}</a></h3>
+  {w.subtitle && <p class="entry-sub">{w.subtitle}</p>}
+  <p class="entry-meta">{showDate && <time datetime={w.date.toISOString()}>{fmtDate(w.date)}</time>}{showDate && ' in '}<cite>{w.publication}</cite></p>
+</li>

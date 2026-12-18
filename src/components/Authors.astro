@@ -1,0 +1,8 @@
+---
+import { isMe } from '../lib/format';
+interface Props { names: string[] }
+const { names } = Astro.props;
+---
+{names.map((n, i) => (
+  <>{i > 0 && (i === names.length - 1 ? (names.length > 2 ? ', and ' : ' and ') : ', ')}{isMe(n) ? <span class="me">{n}</span> : n}</>
+))}

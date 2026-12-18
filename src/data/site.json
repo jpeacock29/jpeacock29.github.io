@@ -1,0 +1,17 @@
+{
+  "name": "Jacob R. Peacock",
+  "intro": "I'm a researcher and social scientist studying how advocates can do the most to improve the welfare of farmed animals: what changes what people eat, whether corporate campaigns deliver, and how to measure any of it.",
+  "email": "me@jacobpeacock.com",
+  "cv": "",
+  "substack": "https://altaltperspective.substack.com",
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/peacockjacob/" },
+    { "label": "Bluesky", "url": "https://bsky.app/profile/jacobpeacock.bsky.social" },
+    { "label": "X", "url": "https://x.com/JacobPeacock1" }
+  ],
+  "press": [
+    { "outlet": "Associated Press", "logo": "/images/press/ap.png", "url": "https://web.archive.org/web/20260101230000/https://apnews.com/article/can-meatless-mondays-help-environment-b09eaab6cbdce176debff415b48b1ec0" },
+    { "outlet": "Vox", "logo": "/images/press/vox.svg", "url": "https://web.archive.org/web/20210323140114/https://www.vox.com/future-perfect/22331708/eggs-cages-chickens-hens-meat-poultry" },
+    { "outlet": "Fast Company", "logo": "/images/press/fast-company.png", "url": "https://archive.is/20250901071403/https://www.fastcompany.com/91321531/people-say-plant-based-burgers-and-nuggets-taste-just-as-good-as-the-real-thing-so-why-arent-they-buying-them" }
+  ]
+}

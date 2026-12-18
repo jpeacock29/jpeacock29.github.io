@@ -1,0 +1,134 @@
+# Pages CMS: the click-to-edit dashboard at https://app.pagescms.org
+# Each entry below is one section of the dashboard. Saving there commits to GitHub,
+# and the site rebuilds itself a minute or two later.
+
+media:
+  - name: files
+    label: PDFs and other files
+    input: public/files
+    output: /files
+    extensions: [pdf]
+    rename: safe
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+    categories: [image]
+    rename: safe
+
+content:
+  - name: papers
+    label: Papers
+    type: collection
+    path: src/content/papers
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, type]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: authors, label: Authors, type: string, list: true, required: true, description: 'One name per line, in order. Your own name is shown in bold.' }
+      - { name: date, label: Date published, type: date, required: true }
+      - { name: venue, label: Journal or publisher, type: string }
+      - name: type
+        label: Type
+        type: select
+        required: true
+        options: { values: [Journal article, Preprint, Report, Preregistration, Dataset, Thesis] }
+      - name: topics
+        label: Topics
+        type: select
+        description: Used by the topic filter on the Papers page.
+        options: { multiple: true, values: [Animal advocacy, Alternative proteins, Biology, Environmental science] }
+      - { name: doi, label: DOI, type: string, description: 'Just the DOI, e.g. 10.1016/j.appet.2021.105146' }
+      - { name: pdf, label: PDF, type: file, options: { media: files, path: public/files/papers } }
+      - { name: link, label: Link to full report, type: string, description: Use when the paper lives on another site instead of a PDF here. }
+      - { name: code, label: Data and code link, type: string }
+      - { name: image, label: Figure or cover image, type: image, options: { media: images, path: public/images/papers } }
+      - { name: featured, label: Show on the home page, type: boolean, default: false }
+      - { name: body, label: Abstract, type: rich-text }
+
+  - name: talks
+    label: Talks
+    type: collection
+    path: src/content/talks
+    filename: '{primary}.md'
+    view:
+      fields: [title, event, date]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: event, label: Event or show, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - name: kind
+        label: Kind
+        type: select
+        required: true
+        options: { values: [Talk, Panel, Podcast, Interview, Workshop] }
+      - { name: speakers, label: Other speakers, type: string, list: true, description: Leave empty for a solo talk. }
+      - { name: video, label: Video link, type: string, description: YouTube links play right on the page. }
+      - { name: link, label: Other link, type: string, description: 'e.g. a podcast episode page' }
+      - { name: slides, label: Slides, type: file, options: { media: files, path: public/files/talks } }
+      - { name: topics, label: Topics, type: select, options: { multiple: true, values: [Animal advocacy, Alternative proteins, Biology, Environmental science] } }
+      - { name: image, label: Image, type: image, options: { media: images, path: public/images/talks } }
+      - { name: body, label: Description, type: rich-text }
+
+  - name: writing
+    label: Writing
+    type: collection
+    path: src/content/writing
+    filename: '{primary}.md'
+    description: Substack posts are copied here automatically every day. Add pieces published elsewhere with "New entry".
+    view:
+      fields: [title, date, publication]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: subtitle, label: Subtitle, type: string }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: publication, label: Published in, type: string, default: Alternative Perspective }
+      - { name: url, label: Original link, type: string }
+      - { name: external, label: Link out instead of copying the text here, type: boolean, default: false }
+      - { name: image, label: Image link, type: string }
+      - { name: sync, label: Keep in sync with Substack, type: boolean, default: false, description: Untick to keep your own edits; the daily copy will then leave this post alone. }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: about
+    label: About page
+    type: file
+    path: src/content/pages/about.md
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: photo, label: Photo, type: image, options: { media: images, path: public/images/about } }
+      - { name: body, label: Bio, type: rich-text }
+
+  - name: site
+    label: Site settings
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: intro, label: Home page introduction, type: text, required: true }
+      - { name: email, label: Email, type: string, required: true }
+      - { name: cv, label: CV, type: file, options: { media: files, path: public/files/cv }, description: Upload a PDF to add a CV link to the home and About pages. }
+      - { name: substack, label: Newsletter address, type: string, required: true }
+      - name: links
+        label: Social links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: url, label: Link, type: string }
+      - name: press
+        label: Press logos on the home page
+        type: object
+        list: true
+        fields:
+          - { name: outlet, label: Outlet, type: string }
+          - { name: logo, label: Logo, type: image, options: { media: images, path: public/images/press } }
+          - { name: url, label: Article link, type: string }

@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import { fmtDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  return (await getCollection('writing', (p) => !p.data.external)).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const w = post.data;
+const site = (await getEntry('site', 'site'))!.data;
+const { Content } = await render(post);
+---
+<Base title={w.title} description={w.subtitle} image={w.image}>
+  <article>
+    <header class="band first item-head">
+      <div class="label"><span class="big">{w.date.getUTCFullYear()}</span>{w.publication}</div>
+      <div class="body">
+        <h1>{w.title}</h1>
+        {w.subtitle && <p class="sub">{w.subtitle}</p>}
+        <p class="byline"><time datetime={w.date.toISOString()}>{fmtDate(w.date)}</time></p>
+      </div>
+    </header>
+    <section class="band">
+      <div class="label"></div>
+      <div class="body prose">
+        <Content />
+        <p class="note">
+          {w.url ? <>First published in <a href={w.url}>{w.publication}</a>. </> : null}
+          <a href={`${site.substack}/subscribe`}>Subscribe to the newsletter</a> to get new posts by email.
+        </p>
+      </div>
+    </section>
+  </article>
+</Base>

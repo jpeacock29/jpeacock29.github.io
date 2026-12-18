@@ -1,0 +1,64 @@
+# Builds the site and publishes it to GitHub Pages.
+# Runs on every change to main (including saves from Pages CMS), once a day to copy
+# new Substack posts, and by hand from the Actions tab ("Run workflow").
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 10 * * *' # daily, about 5:23 a.m. Eastern
+  workflow_dispatch:
+
+permissions:
+  contents: write # to save copied Substack posts
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Copy new Substack posts
+        run: npm run sync-substack
+        continue-on-error: true # if Substack is down, publish the site anyway
+
+      - name: Save copied posts to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain src/content/writing)" ]; then
+            git add src/content/writing
+            git commit -m "Copy new Substack posts"
+            git push
+          elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 4320000 ]; then
+            # GitHub pauses daily runs after 60 days without commits; this keeps them going.
+            git commit --allow-empty -m "Keep the daily Substack copy running"
+            git push
+          fi
+
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

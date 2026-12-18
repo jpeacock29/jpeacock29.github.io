@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+const site = (await getEntry('site', 'site'))!.data;
+const about = (await getEntry('pages', 'about'))!;
+const { Content } = await render(about);
+---
+<Base title="About">
+  <section class="band first item-head">
+    <div class="label">{about.data.photo && <img class="about-photo" src={about.data.photo} alt="Jacob R. Peacock" width="272" height="363" />}</div>
+    <div class="body">
+      <h1>About</h1>
+    </div>
+  </section>
+  <section class="band">
+    <div class="label">Bio</div>
+    <div class="body prose"><Content /></div>
+  </section>
+  <section class="band">
+    <div class="label">Contact</div>
+    <div class="body">
+      <ul class="contact">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {site.cv && <li><a href={site.cv}>CV (PDF)</a></li>}
+        <li><a href={site.substack}>Alternative Perspective newsletter</a></li>
+        {site.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { talk: CollectionEntry<'talks'>; showYear?: boolean }
+const { talk, showYear = false } = Astro.props;
+const t = talk.data;
+---
+<li class="entry">
+  <h3 class="entry-title"><a href={`/talks/${talk.id}/`}>{t.title}</a></h3>
+  <p class="entry-meta">{t.kind} at <cite>{t.event}</cite>{showYear && `, ${t.date.getUTCFullYear()}`}</p>
+  <p class="entry-links">
+    {t.video && <a href={t.video}>Watch</a>}
+    {t.link && <a href={t.link}>{t.kind === 'Podcast' ? 'Listen' : 'Link'}</a>}
+    {t.slides && <a href={t.slides}>Slides</a>}
+  </p>
+</li>

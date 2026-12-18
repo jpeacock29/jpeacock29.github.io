@@ -1,0 +1,18 @@
+{
+  "name": "jacobpeacock-com",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync-substack": "node scripts/sync-substack.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/public-sans": "^5.3.1",
+    "astro": "^7.5.2",
+    "fast-xml-parser": "^5.12.1",
+    "node-html-parser": "^9.0.22"
+  }
+}
