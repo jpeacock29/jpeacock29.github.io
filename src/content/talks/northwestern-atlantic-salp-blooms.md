@@ -1,5 +1,5 @@
 ---
-title: Obtaining Northwestern Atlantic salp Bloom Data Based on Newspaper Reports
+title: Obtaining Northwestern Atlantic Salp Bloom Data Based on Newspaper Reports
 event: Rutgers University
 date: '2011-08-09'
 kind: Talk

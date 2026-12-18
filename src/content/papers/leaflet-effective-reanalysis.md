@@ -1,5 +1,5 @@
 ---
-title: 'Which Leaflet is More Effective: A Reanalysis'
+title: 'Which Leaflet Is More Effective: A Reanalysis'
 authors:
 - Jacob R. Peacock
 - Harish Sethu

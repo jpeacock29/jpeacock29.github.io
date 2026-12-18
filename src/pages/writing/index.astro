@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import WritingEntry from '../../components/WritingEntry.astro';
+import WritingCard from '../../components/WritingCard.astro';
 import { getCollection, getEntry } from 'astro:content';
 import { byDateDesc, byYear } from '../../lib/format';
 const site = (await getEntry('site', 'site'))!.data;
@@ -19,7 +19,7 @@ const posts = (await getCollection('writing')).sort(byDateDesc);
   {byYear(posts).map(([year, items]) => (
     <section class="year-group">
       <h2 class="year">{year}</h2>
-      <ul class="entries">{items.map((p) => <WritingEntry post={p} />)}</ul>
+      <ul class="cards">{items.map((p) => <WritingCard post={p} />)}</ul>
     </section>
   ))}
 </Base>

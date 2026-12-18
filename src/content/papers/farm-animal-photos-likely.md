@@ -1,9 +1,10 @@
 ---
-title: 'Which Farm Animal Photos are Most Likely to Inspire People to Eat Vegan: A Reanalysis'
+title: 'Which Farm Animal Photos Are Most Likely to Inspire People to Eat Vegan: A Reanalysis'
 authors:
 - Ryan Melvin
 - Jacob R. Peacock
 date: '2018-05-04'
+venue: The Humane League Labs
 type: Report
 topics:
 - Animal advocacy

@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getEntry, render } from 'astro:content';
+import Social from '../components/Social.astro';
+import EmailLink from '../components/EmailLink.astro';
 const site = (await getEntry('site', 'site'))!.data;
 const about = (await getEntry('pages', 'about'))!;
 const { Content } = await render(about);
@@ -16,15 +18,14 @@ const { Content } = await render(about);
     <div class="label">Bio</div>
     <div class="body prose"><Content /></div>
   </section>
-  <section class="band">
+  <section class="band" id="contact">
     <div class="label">Contact</div>
     <div class="body">
-      <ul class="contact">
-        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        {site.cv && <li><a href={site.cv}>CV (PDF)</a></li>}
-        <li><a href={site.substack}>Alternative Perspective newsletter</a></li>
-        {site.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
-      </ul>
+      <p class="actions">
+        <EmailLink email={site.email} label="Email me">Email me</EmailLink>
+        {site.cv && <a href={site.cv}>Download my CV (PDF)</a>}
+      </p>
+      <Social size={22} />
     </div>
   </section>
 </Base>

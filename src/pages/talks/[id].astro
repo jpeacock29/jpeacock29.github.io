@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Authors from '../../components/Authors.astro';
 import { getCollection, render } from 'astro:content';
-import { embedUrl, fmtDate } from '../../lib/format';
+import { embedUrl, fmtDate, isMe } from '../../lib/format';
 
 export async function getStaticPaths() {
   return (await getCollection('talks')).map((talk) => ({ params: { id: talk.id }, props: { talk } }));
@@ -11,6 +11,8 @@ const { talk } = Astro.props;
 const t = talk.data;
 const { Content } = await render(talk);
 const embed = t.video ? embedUrl(t.video) : undefined;
+const others = t.speakers.filter((n) => !isMe(n));
+const hasBody = Boolean(talk.body?.trim());
 ---
 <Base title={t.title} image={t.image}>
   <article>
@@ -19,7 +21,7 @@ const embed = t.video ? embedUrl(t.video) : undefined;
       <div class="body">
         <h1>{t.title}</h1>
         <p class="byline"><i>{t.event}</i>, {fmtDate(t.date)}</p>
-        {t.speakers.length > 0 && <p class="byline">With <Authors names={t.speakers} /></p>}
+        {others.length > 0 && <p class="byline">With <Authors names={others} /></p>}
         <p class="actions">
           {t.video && !embed && <a href={t.video}>Watch</a>}
           {t.link && <a href={t.link}>{t.kind === 'Podcast' ? 'Listen' : 'Open the recording'}</a>}
@@ -27,14 +29,17 @@ const embed = t.video ? embedUrl(t.video) : undefined;
         </p>
       </div>
     </header>
-    <section class="band">
-      <div class="label">{embed ? 'Recording' : 'About'}</div>
+    {(embed || hasBody || t.image) && <section class="band">
+      <div class="label">{embed ? 'Recording' : hasBody ? 'About' : ''}</div>
       <div class="body prose">
         {embed && <div class="video"><iframe src={embed} title={`Video: ${t.title}`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>}
         <Content />
         {!embed && t.image && <figure class="cover"><img src={t.image} alt="" loading="lazy" /></figure>}
-        <p class="more"><a href="/talks/">See all talks</a></p>
       </div>
+    </section>}
+    <section class="band">
+      <div class="label"></div>
+      <div class="body"><p class="more"><a href="/talks/">See all talks</a></p></div>
     </section>
   </article>
 </Base>

@@ -1,5 +1,5 @@
 ---
-title: 'Interventions that influence animal-product consumption: A meta-review'
+title: 'Interventions That Influence Animal-Product Consumption: A Meta-Review'
 authors:
 - Emily A. C. Grundy
 - Peter Slattery
@@ -29,6 +29,7 @@ venue: Future Foods
 type: Journal article
 topics:
 - Animal advocacy
+doi: 10.1016/j.fufo.2021.100111
 pdf: /files/papers/Grundy-2022-Interventions-Influence-Animal-product.pdf
 image: /images/papers/interventions-influence-animal-product-consumption.webp
 ---

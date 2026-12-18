@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PaperEntry from '../../components/PaperEntry.astro';
+import PaperCard from '../../components/PaperCard.astro';
 import { getCollection } from 'astro:content';
 import { byDateDesc, byYear } from '../../lib/format';
 
@@ -20,7 +20,7 @@ const topics = [...new Set(papers.flatMap((p) => p.data.topics))].sort();
   {byYear(papers).map(([year, items]) => (
     <section class="year-group" data-year>
       <h2 class="year">{year}</h2>
-      <ul class="entries">{items.map((p) => <PaperEntry paper={p} />)}</ul>
+      <ul class="cards">{items.map((p) => <PaperCard paper={p} />)}</ul>
     </section>
   ))}
 </Base>
@@ -35,7 +35,7 @@ const topics = [...new Set(papers.flatMap((p) => p.data.topics))].sort();
       let shown = 0;
       document.querySelectorAll<HTMLElement>('[data-year]').forEach((group) => {
         let groupShown = 0;
-        group.querySelectorAll<HTMLElement>('.entry').forEach((e) => {
+        group.querySelectorAll<HTMLElement>('.card').forEach((e) => {
           const match = !topic || (e.dataset.topics ?? '').split('|').includes(topic);
           e.hidden = !match;
           if (match) groupShown++;

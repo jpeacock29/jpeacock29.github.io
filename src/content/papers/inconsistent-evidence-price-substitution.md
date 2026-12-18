@@ -1,5 +1,5 @@
 ---
-title: 'Inconsistent evidence for price substitution between butter and margarine: a shallow review'
+title: 'Inconsistent Evidence for Price Substitution between Butter and Margarine: A Shallow Review'
 authors:
 - Samara Mendez
 - Jacob R. Peacock
@@ -9,6 +9,7 @@ venue: Rethink Priorities
 type: Report
 topics:
 - Animal advocacy
+link: https://rethinkpriorities.org/publications/inconsistent-evidence-for-price-substitution
 image: /images/papers/inconsistent-evidence-price-substitution.webp
 ---
 

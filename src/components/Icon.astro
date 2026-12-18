@@ -1,0 +1,23 @@
+---
+// Inline SVG icons. Brand icons from Tabler (MIT); Substack's mark drawn here.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props { name: 'linkedin' | 'bluesky' | 'x' | 'substack' | 'mail' | 'file' | 'play' | 'external'; size?: number }
+const { name, size = 20 } = Astro.props;
+const tabler: Record<string, string> = {
+  linkedin: 'outline/brand-linkedin', bluesky: 'outline/brand-bluesky', x: 'outline/brand-x',
+  mail: 'outline/mail', file: 'outline/file-text', play: 'filled/player-play', external: 'outline/arrow-up-right',
+};
+let svg: string;
+if (name === 'substack') {
+  svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 8.24H1.46V5.4h21.08v2.84zM1.46 10.81V24L12 18.11 22.54 24V10.81H1.46zM22.54 0H1.46v2.84h21.08V0z"/></svg>`;
+} else {
+  svg = readFileSync(join(process.cwd(), 'node_modules/@tabler/icons/icons', `${tabler[name]}.svg`), 'utf8');
+}
+svg = svg
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/\s(width|height|class)="[^"]*"/g, '')
+  .replace('<svg', `<svg width="${size}" height="${size}" aria-hidden="true" focusable="false"`);
+---
+<Fragment set:html={svg} />

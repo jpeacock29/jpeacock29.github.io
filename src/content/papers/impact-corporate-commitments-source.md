@@ -1,14 +1,16 @@
 ---
-title: 'Impact of corporate commitments to source cage-free eggs on layer hen housing: Preregistration for an observational study'
+title: 'Impact of Corporate Commitments to Source Cage-Free Eggs on Layer Hen Housing: Preregistration for an Observational Study'
 authors:
 - Samara Mendez
 - Jacob R. Peacock
 - Matt Butner
 date: '2020-01-30'
+venue: The Humane League Labs
 type: Preregistration
 topics:
 - Animal advocacy
 pdf: /files/papers/Mendez-2020-Impact-Corporate-Commitments.pdf
+link: https://osf.io/vte94/
 image: /images/papers/impact-corporate-commitments-source.webp
 ---
 

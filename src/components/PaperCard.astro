@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Authors from './Authors.astro';
+import Thumb from './Thumb.astro';
+import { doiUrl } from '../lib/format';
+interface Props { paper: CollectionEntry<'papers'>; showYear?: boolean }
+const { paper, showYear = false } = Astro.props;
+const p = paper.data;
+// The title opens the paper itself: our PDF, then the publisher's page, then the DOI.
+const href = p.pdf ?? p.link ?? (p.doi ? doiUrl(p.doi) : `/papers/${paper.id}/`);
+const abstract = paper.body?.trim();
+---
+<li class="card" data-topics={p.topics.join('|')}>
+  <Thumb image={p.image} kind={p.type} />
+  <div class="card-text">
+    <h3 class="card-title"><a href={href}>{p.title}</a></h3>
+    <p class="card-meta"><Authors names={p.authors} /></p>
+    <p class="card-meta">{p.venue && <><i>{p.venue}</i>{' · '}</>}{p.type}{showYear && ` · ${p.date.getUTCFullYear()}`}</p>
+    {(abstract || p.doi || p.code) && (
+      <details class="card-more">
+        <summary>Abstract{p.doi || p.code ? ' and links' : ''}</summary>
+        {abstract && <div class="card-abstract" set:html={paper.rendered?.html ?? ''} />}
+        <p class="card-links">
+          {p.doi && <a href={doiUrl(p.doi)}>DOI {p.doi}</a>}
+          {p.code && <a href={p.code}>Data and code</a>}
+          <a href={`/papers/${paper.id}/`}>Permalink</a>
+        </p>
+      </details>
+    )}
+  </div>
+</li>

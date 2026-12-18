@@ -6,6 +6,7 @@ const oldPaper = (from, to) => [`/publication/${from}`, `/papers/${to}/`];
 
 export default defineConfig({
   site: 'https://jacobpeacock.com',
+  build: { assets: 'assets' },
   redirects: Object.fromEntries([
     ['/publication', '/papers/'],
     ['/talk', '/talks/'],

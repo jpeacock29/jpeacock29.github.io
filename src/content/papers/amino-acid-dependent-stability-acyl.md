@@ -1,5 +1,5 @@
 ---
-title: Amino acid-dependent stability of the acyl linkage in aminoacyl-tRNA
+title: Amino Acid-Dependent Stability of the Acyl Linkage in Aminoacyl-tRNA
 authors:
 - Jacob R. Peacock
 - R. R. Walvoord
@@ -12,6 +12,7 @@ venue: RNA
 type: Journal article
 topics:
 - Biology
+doi: 10.1261/rna.044123.113
 pdf: /files/papers/Peacock-2014-Amino-Acid-dependent-Stability.pdf
 image: /images/papers/amino-acid-dependent-stability-acyl.webp
 ---

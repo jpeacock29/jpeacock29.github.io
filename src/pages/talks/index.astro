@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import TalkEntry from '../../components/TalkEntry.astro';
+import TalkCard from '../../components/TalkCard.astro';
 import { getCollection } from 'astro:content';
 import { byDateDesc, byYear } from '../../lib/format';
 const talks = (await getCollection('talks')).sort(byDateDesc);
@@ -12,7 +12,7 @@ const talks = (await getCollection('talks')).sort(byDateDesc);
   {byYear(talks).map(([year, items]) => (
     <section class="year-group">
       <h2 class="year">{year}</h2>
-      <ul class="entries">{items.map((t) => <TalkEntry talk={t} />)}</ul>
+      <ul class="cards">{items.map((t) => <TalkCard talk={t} />)}</ul>
     </section>
   ))}
 </Base>

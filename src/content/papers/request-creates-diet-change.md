@@ -4,6 +4,7 @@ authors:
 - Jacob R. Peacock
 - Harish Sethu
 date: '2017-11-13'
+venue: The Humane League Labs
 type: Report
 topics:
 - Animal advocacy

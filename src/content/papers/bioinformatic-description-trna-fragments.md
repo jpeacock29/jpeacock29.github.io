@@ -1,5 +1,5 @@
 ---
-title: Bioinformatic Description of tRNA Fragments and their Targets in Human AGO2
+title: Bioinformatic Description of tRNA Fragments and Their Targets in Human AGO2
 authors:
 - Jacob R. Peacock
 - Andrey Grigoriev

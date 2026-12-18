@@ -1,5 +1,5 @@
 ---
-title: Database of sources investigating interventions to reduce meat and animal product consumption
+title: Database of Sources Investigating Interventions to Reduce Meat and Animal Product Consumption
 authors:
 - Ben Stevenson
 - Jacob R. Peacock
@@ -9,6 +9,7 @@ authors:
 - Joanna E. Anderson
 - Maya B. Mathur
 date: '2025-06-30'
+venue: Rethink Priorities
 type: Dataset
 topics:
 - Animal advocacy

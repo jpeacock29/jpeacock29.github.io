@@ -1,5 +1,5 @@
 ---
-title: 'Reducing meat consumption by appealing to animal welfare: protocol for a meta-analysis and theoretical review'
+title: 'Reducing Meat Consumption by Appealing to Animal Welfare: Protocol for a Meta-Analysis and Theoretical Review'
 authors:
 - Maya B. Mathur
 - Thomas N. Robinson
@@ -13,6 +13,7 @@ venue: Systematic Reviews
 type: Journal article
 topics:
 - Animal advocacy
+doi: 10.1186/s13643-019-1264-5
 pdf: /files/papers/Mathur-2020-Reducing-Meat-Consumption.pdf
 image: /images/papers/reducing-meat-consumption-appealing.webp
 ---

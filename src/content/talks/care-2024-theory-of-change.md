@@ -1,6 +1,6 @@
 ---
-title: Why your theory of change doesn't work
-event: 'CARE: Conference on Animal Rights in Europe'
+title: Why Your Theory of Change Doesn't Work
+event: Conference on Animal Rights in Europe, Warsaw
 date: '2024-09-14'
 kind: Panel
 speakers:

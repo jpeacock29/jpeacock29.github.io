@@ -1,7 +1,7 @@
 ---
 title: Price-, Taste-, and Convenience-Competitive Plant-Based Meat Would Not Currently Replace Meat
 event: EAGxVirtual 2024
-date: '2024-11-15'
+date: '2024-11-17'
 kind: Talk
 video: https://www.youtube.com/watch?v=qPFk2DxW15U
 topics:

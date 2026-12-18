@@ -4,7 +4,7 @@ authors:
 - Jacob R. Peacock
 - James B. Jaynes
 date: '2017-11-01'
-venue: Biochimica et Biophysica Acta - General Subjects
+venue: Biochimica et Biophysica Acta (BBA) - General Subjects
 type: Journal article
 topics:
 - Biology

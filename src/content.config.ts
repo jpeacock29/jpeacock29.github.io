@@ -19,7 +19,6 @@ const papers = defineCollection({
     link: optional(),
     code: optional(),
     image: optional(),
-    featured: z.boolean().default(false),
   }),
 });
 
@@ -65,6 +64,7 @@ const site = defineCollection({
   schema: z.object({
     name: z.string(),
     intro: z.string(),
+    photo: optional(), // cut-out portrait for the home page
     email: z.string(),
     cv: optional(),
     substack: z.string(),

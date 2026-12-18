@@ -47,7 +47,6 @@ content:
       - { name: link, label: Link to full report, type: string, description: Use when the paper lives on another site instead of a PDF here. }
       - { name: code, label: Data and code link, type: string }
       - { name: image, label: Figure or cover image, type: image, options: { media: images, path: public/images/papers } }
-      - { name: featured, label: Show on the home page, type: boolean, default: false }
       - { name: body, label: Abstract, type: rich-text }
 
   - name: talks
@@ -114,6 +113,7 @@ content:
     fields:
       - { name: name, label: Name, type: string, required: true }
       - { name: intro, label: Home page introduction, type: text, required: true }
+      - { name: photo, label: Home page portrait, type: image, options: { media: images, path: public/images/about }, description: A cut-out photo with a transparent background works best. }
       - { name: email, label: Email, type: string, required: true }
       - { name: cv, label: CV, type: file, options: { media: files, path: public/files/cv }, description: Upload a PDF to add a CV link to the home and About pages. }
       - { name: substack, label: Newsletter address, type: string, required: true }

@@ -1,5 +1,5 @@
 ---
-title: 'How meat-free meal selection varies with menu options: an exploration'
+title: 'How Meat-Free Meal Selection Varies with Menu Options: An Exploration'
 authors:
 - Sagar Kirit Shah
 - Jacob Robert Peacock

@@ -1,9 +1,11 @@
 ---
 import '../styles/global.css';
 import { getEntry } from 'astro:content';
+import Social from '../components/Social.astro';
 
 interface Props { title?: string; description?: string; image?: string }
 const { title, description, image } = Astro.props;
+const isHome = Astro.url.pathname === '/';
 const site = (await getEntry('site', 'site'))!.data;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const path = Astro.url.pathname;
@@ -29,26 +31,26 @@ const desc = description ?? site.intro;
     <meta property="og:type" content="website" />
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
   </head>
-  <body>
+  <body class={isHome ? 'home' : undefined}>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="frame">
-      <header class="site-header">
+    <header class="site-header">
+      <div class="frame header-inner">
         <a class="site-name" href="/">{site.name}</a>
         <nav class="site-nav" aria-label="Main">
           {nav.map((n) => (
             <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
           ))}
         </nav>
-      </header>
-      <main id="main">
-        <slot />
-      </main>
-      <footer class="site-footer">
+      </div>
+    </header>
+    <main id="main">
+      {isHome ? <slot /> : <div class="frame"><slot /></div>}
+    </main>
+    <footer class="site-footer">
+      <div class="frame footer-inner">
         <span>© {new Date().getFullYear()} {site.name}</span>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-        <a href={site.substack}>Newsletter</a>
-        {site.links.map((l) => <a href={l.url}>{l.label}</a>)}
-      </footer>
-    </div>
+        <Social size={18} />
+      </div>
+    </footer>
   </body>
 </html>

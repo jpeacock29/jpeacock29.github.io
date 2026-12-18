@@ -1,0 +1,21 @@
+---
+// Email link that keeps the address out of the page's HTML, so address-harvesting
+// bots that read pages without running scripts never see it. The address is put
+// together the moment a person points at, focuses or taps the link.
+interface Props { email: string; class?: string; label?: string }
+const { email, class: cls, label } = Astro.props;
+const [user, domain] = email.split('@');
+const enc = (s: string) => [...s].reverse().join('');
+---
+<a href="/about/#contact" class={cls} data-mu={enc(user)} data-md={enc(domain)} aria-label={label ?? 'Email'}><slot /></a>
+<script>
+  const dec = (s: string) => [...s].reverse().join('');
+  const arm = (a: HTMLAnchorElement) => {
+    if (a.dataset.armed) return;
+    a.href = `mailto:${dec(a.dataset.mu!)}@${dec(a.dataset.md!)}`;
+    a.dataset.armed = '1';
+  };
+  document.querySelectorAll<HTMLAnchorElement>('a[data-mu]').forEach((a) => {
+    for (const ev of ['pointerenter', 'focus', 'touchstart'] as const) a.addEventListener(ev, () => arm(a), { passive: true });
+  });
+</script>

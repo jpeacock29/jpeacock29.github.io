@@ -1,0 +1,15 @@
+---
+import { getEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import EmailLink from './EmailLink.astro';
+interface Props { size?: number }
+const { size = 20 } = Astro.props;
+const site = (await getEntry('site', 'site'))!.data;
+const iconFor = (l: { label: string; url: string }) =>
+  /linkedin/i.test(l.url) ? 'linkedin' : /bsky|bluesky/i.test(l.url) ? 'bluesky' : /x\.com|twitter/i.test(l.url) ? 'x' : 'external';
+---
+<ul class="social">
+  <li><EmailLink email={site.email} class="icon-link" label="Email"><Icon name="mail" size={size} /></EmailLink></li>
+  <li><a class="icon-link" href={site.substack} aria-label="Newsletter on Substack"><Icon name="substack" size={size - 3} /></a></li>
+  {site.links.map((l) => <li><a class="icon-link" href={l.url} aria-label={l.label}><Icon name={iconFor(l)} size={size} /></a></li>)}
+</ul>

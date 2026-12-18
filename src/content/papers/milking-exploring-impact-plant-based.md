@@ -1,5 +1,5 @@
 ---
-title: 'Milking It: Exploring the impact of plant-based milk in the US'
+title: 'Milking It: Exploring the Impact of Plant-Based Milk in the US'
 authors:
 - Samara Mendez
 - Jacob R. Peacock
