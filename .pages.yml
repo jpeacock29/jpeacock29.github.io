@@ -117,6 +117,7 @@ content:
       - { name: email, label: Email, type: string, required: true }
       - { name: cv, label: CV, type: file, options: { media: files, path: public/files/cv }, description: Upload a PDF to add a CV link to the home and About pages. }
       - { name: substack, label: Newsletter address, type: string, required: true }
+      - { name: goatcounter, label: Analytics code, type: string, description: 'Your GoatCounter code (the part before .goatcounter.com). Leave empty to turn visitor counts off.' }
       - name: links
         label: Social links
         type: object
