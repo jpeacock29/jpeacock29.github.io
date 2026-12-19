@@ -20,9 +20,8 @@ const talks = (await getCollection('talks')).sort(byDateDesc).slice(0, 3);
         <h1>{site.name}</h1>
         <p>{site.intro}</p>
         <div class="hero-actions">
-          <EmailLink email={site.email} class="button button-light" label="Email me">Email me</EmailLink>
-          <a class="button button-ghost" href={`${site.substack}/subscribe`}>Subscribe to my newsletter</a>
-          {site.cv && <a class="button button-ghost" href={site.cv}>CV</a>}
+          <a class="button button-light" href={`${site.substack}/subscribe`}>Subscribe</a>
+          <EmailLink email={site.email} class="button button-ghost" label="Email me">Email me</EmailLink>
         </div>
         <Social size={22} />
       </div>
@@ -33,9 +32,19 @@ const talks = (await getCollection('talks')).sort(byDateDesc).slice(0, 3);
   <div class="frame">
     {site.press.length > 0 && (
       <section class="band press-band">
-        <div class="label"><h2>Research mentioned in</h2></div>
+        <div class="label"><h2>Research covered in</h2></div>
         <div class="body wide press">
           {site.press.map((p) => <a href={p.url} title={p.outlet}><img src={p.logo} alt={p.outlet} /></a>)}
+        </div>
+      </section>
+    )}
+
+    {writing.length > 0 && (
+      <section class="band">
+        <div class="label"><h2>Writing</h2></div>
+        <div class="body">
+          <ul class="cards">{writing.map((w) => <WritingCard post={w} />)}</ul>
+          <p class="more"><a href="/writing/">All writing</a></p>
         </div>
       </section>
     )}
@@ -47,16 +56,6 @@ const talks = (await getCollection('talks')).sort(byDateDesc).slice(0, 3);
         <p class="more"><a href="/papers/">All {papers.length} papers</a></p>
       </div>
     </section>
-
-    {writing.length > 0 && (
-      <section class="band">
-        <div class="label"><h2>Writing</h2></div>
-        <div class="body">
-          <ul class="cards">{writing.map((w) => <WritingCard post={w} />)}</ul>
-          <p class="more"><a href="/writing/">All writing</a></p>
-        </div>
-      </section>
-    )}
 
     <section class="band">
       <div class="label"><h2>Talks</h2></div>

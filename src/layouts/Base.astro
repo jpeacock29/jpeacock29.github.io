@@ -10,10 +10,11 @@ const site = (await getEntry('site', 'site'))!.data;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const path = Astro.url.pathname;
 const nav = [
+  { href: '/writing/', label: 'Writing' },
   { href: '/papers/', label: 'Papers' },
   { href: '/talks/', label: 'Talks' },
-  { href: '/writing/', label: 'Writing' },
   { href: '/about/', label: 'About' },
+  ...(site.cv ? [{ href: site.cv, label: 'CV' }] : []),
 ];
 const desc = description ?? site.intro;
 ---

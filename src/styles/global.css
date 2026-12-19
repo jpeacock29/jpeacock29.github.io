@@ -199,10 +199,18 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
 
 @media (max-width: 760px) {
   :root { --step-0: 1.1rem; --step-2: 1.5rem; --step-3: 2.1rem; }
-  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .hero-text { padding: 2rem 0 1rem; }
-  .hero-photo { max-width: 15rem; margin-top: 0.5rem; }
-  .hero { background: radial-gradient(circle at 50% 88%, #3d6079 0 9.5rem, transparent 9.55rem), linear-gradient(var(--navy-deep), var(--navy)); }
+  /* Keep the two columns on phones: text on the left, portrait tucked in at the bottom right. */
+  .hero { background: radial-gradient(circle at 100% 100%, #3d6079 0 8.5rem, transparent 8.55rem), linear-gradient(var(--navy-deep), var(--navy)); }
+  .hero-inner { grid-template-columns: minmax(0, 1fr) 7.5rem; gap: 0.5rem; padding-right: 0; }
+  .hero-text { padding: 1.5rem 0 1.75rem; }
+  .hero h1 { font-size: 1.85rem; }
+  .hero p { font-size: 1.05rem; line-height: 1.35; margin-top: 0.7rem; }
+  .hero-actions { margin: 1.1rem 0 0.9rem; gap: 0.45rem; font-size: 0.88rem; }
+  .button { padding: 0.5rem 0.85rem; }
+  .hero .social { gap: 0.25rem; }
+  .hero .icon-link { width: 2.15rem; height: 2.15rem; }
+  .hero-photo { max-width: none; width: 9.5rem; max-height: 13rem; margin: 0 0 0 -1rem; justify-self: end; align-self: end; }
+  .header-inner { padding-top: 1rem; padding-bottom: 0.9rem; }
   .band, .year-group { grid-template-columns: minmax(0, 1fr); }
   .band { padding: 2rem 0; }
   .band > .label { padding: 0 0 0.9rem; }
