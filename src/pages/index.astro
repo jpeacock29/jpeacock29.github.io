@@ -21,7 +21,7 @@ const talks = (await getCollection('talks')).sort(byDateDesc).slice(0, 3);
         <p>{site.intro}</p>
         <div class="hero-actions">
           <a class="button button-light" href={`${site.substack}/subscribe`}>Subscribe</a>
-          <EmailLink email={site.email} class="button button-ghost" label="Email me">Email me</EmailLink>
+          <EmailLink email={site.email} class="button button-ghost" label="Email Me">Email Me</EmailLink>
         </div>
         <Social size={22} />
       </div>
