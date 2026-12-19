@@ -32,7 +32,7 @@ const talks = (await getCollection('talks')).sort(byDateDesc).slice(0, 3);
   <div class="frame">
     {site.press.length > 0 && (
       <section class="band press-band">
-        <div class="label"><h2>Research covered in</h2></div>
+        <div class="label"><h2>Covered In</h2></div>
         <div class="body wide press">
           {site.press.map((p) => <a href={p.url} title={p.outlet}><img src={p.logo} alt={p.outlet} /></a>)}
         </div>
