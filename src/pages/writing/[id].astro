@@ -12,7 +12,7 @@ const site = (await getEntry('site', 'site'))!.data;
 const { Content } = await render(post);
 ---
 <Base title={w.title} description={w.subtitle} image={w.image}>
-  <article class="page-col item">
+  <article class="page-col">
     <header class="item-head">
       <h1>{w.title}</h1>
       {w.subtitle && <p class="sub">{w.subtitle}</p>}

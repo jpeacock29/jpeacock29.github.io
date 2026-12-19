@@ -16,7 +16,7 @@ const rows = [
   { key: 'topic', label: 'Topic', options: topics, initial: '' },
 ];
 ---
-<Base title="Papers" description="Papers, white papers and preregistrations by Jacob R. Peacock.">
+<Base title="Papers" description="Journal articles and reports by Jacob R. Peacock.">
   <div class="page-col">
     <h1 class="visually-hidden">Papers</h1>
     <div class="filters" id="filters">
@@ -30,7 +30,7 @@ const rows = [
         </div>
       ))}
     </div>
-    <ul class="cards">{papers.map((p) => <PaperCard paper={p} />)}</ul>
+    <ul class="cards">{papers.map((p) => <PaperCard paper={p} quick />)}</ul>
     <p class="empty-note" id="no-match" hidden>No papers match both filters. Choose <strong>All</strong> in one of the rows.</p>
   </div>
 </Base>

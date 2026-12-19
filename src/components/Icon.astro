@@ -1,13 +1,14 @@
 ---
-// Inline SVG icons. Brand icons from Tabler (MIT); Substack's mark drawn here.
+// Inline SVG icons from Tabler (MIT); Substack's mark is drawn here.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-interface Props { name: 'linkedin' | 'bluesky' | 'x' | 'substack' | 'mail' | 'file' | 'play' | 'external'; size?: number }
+interface Props { name: 'linkedin' | 'bluesky' | 'x' | 'substack' | 'mail' | 'external' | 'download' | 'link-out'; size?: number }
 const { name, size = 20 } = Astro.props;
 const tabler: Record<string, string> = {
   linkedin: 'outline/brand-linkedin', bluesky: 'outline/brand-bluesky', x: 'outline/brand-x',
-  mail: 'outline/mail', file: 'outline/file-text', play: 'filled/player-play', external: 'outline/arrow-up-right',
+  mail: 'outline/mail', external: 'outline/arrow-up-right',
+  download: 'outline/download', 'link-out': 'outline/external-link',
 };
 let svg: string;
 if (name === 'substack') {

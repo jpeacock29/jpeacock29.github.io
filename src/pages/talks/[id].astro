@@ -14,7 +14,7 @@ const embed = t.video ? embedUrl(t.video) : undefined;
 const others = t.speakers.filter((n) => !isMe(n));
 ---
 <Base title={t.title} image={t.image}>
-  <article class="page-col item">
+  <article class="page-col">
     <header class="item-head">
       <h1>{t.title}</h1>
       {others.length > 0 && <p class="byline">With <Authors names={others} /></p>}

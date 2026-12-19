@@ -1,12 +1,23 @@
 ---
 import { isMe } from '../lib/format';
-// `max` shortens long lists on cards: the first three authors, then you, then "et al."
+// `max` shortens long lists on cards: the first three authors, an ellipsis for the authors skipped,
+// then you in your place in the order, then "et al." if anyone comes after you.
 // The full list is always on the paper's own page.
 interface Props { names: string[]; max?: number }
 const { names: all, max } = Astro.props;
 const long = max !== undefined && all.length > max;
-const names = long ? [...all.slice(0, 3), ...all.slice(3).filter(isMe)] : all;
+const mine = all.findIndex(isMe);
+type Part = { name: string } | { gap: true };
+const parts: Part[] = !long
+  ? all.map((name) => ({ name }))
+  : [
+      ...all.slice(0, 3).map((name) => ({ name })),
+      ...(mine >= 3 ? [...(mine > 3 ? [{ gap: true } as Part] : []), { name: all[mine] }] : []),
+    ];
+const tail = long && (mine < 3 ? all.length > 3 : mine < all.length - 1);
 ---
-{names.map((n, i) => (
-  <>{i > 0 && (long ? ', ' : i === names.length - 1 ? (names.length > 2 ? ', and ' : ' and ') : ', ')}{isMe(n) ? <span class="me">{n}</span> : n}</>
-))}{long && ', et al.'}
+{long
+  ? <>{parts.map((p, i) => <>{i > 0 && ', '}{'gap' in p ? '…' : isMe(p.name) ? <span class="me">{p.name}</span> : p.name}</>)}{tail && ', et al.'}</>
+  : all.map((n, i) => (
+      <>{i > 0 && (i === all.length - 1 ? (all.length > 2 ? ', and ' : ' and ') : ', ')}{isMe(n) ? <span class="me">{n}</span> : n}</>
+    ))}

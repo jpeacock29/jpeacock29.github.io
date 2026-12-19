@@ -8,6 +8,8 @@ const posts = (await getCollection('writing')).sort(byDateDesc);
 <Base title="Writing" description="Essays and posts by Jacob R. Peacock, including the Alternative Perspective newsletter.">
   <div class="page-col">
     <h1 class="visually-hidden">Writing</h1>
-    {posts.length === 0 ? <p class="empty-note">New posts appear here the day after they go out on Substack.</p> : <ul class="cards">{posts.map((p) => <WritingCard post={p} />)}</ul>}
+    {posts.length > 0
+      ? <ul class="cards">{posts.map((p) => <WritingCard post={p} />)}</ul>
+      : <p class="empty-note">New posts appear here the day after they go out on Substack.</p>}
   </div>
 </Base>

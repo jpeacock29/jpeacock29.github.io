@@ -7,7 +7,7 @@ const w = post.data;
 const href = w.external && w.url ? w.url : `/writing/${post.id}/`;
 ---
 <li class="card" hidden={hidden}>
-  <Thumb image={w.image} kind="Essay" />
+  <Thumb image={w.image} kind="Post" />
   <div class="card-text">
     <h3 class="card-title"><a href={href}>{w.title}</a></h3>
     {w.subtitle && <p class="card-sub">{w.subtitle}</p>}

@@ -33,7 +33,7 @@ content:
       - { name: date, label: Date published, type: date, required: true }
       - { name: venue, label: Journal or publisher, type: string }
       - name: type
-        label: Type
+        label: Format
         type: select
         required: true
         options: { values: [Journal article, Report] }
@@ -102,7 +102,6 @@ content:
     path: src/content/pages/about.md
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: photo, label: Photo, type: image, options: { media: images, path: public/images/about } }
       - { name: body, label: Bio, type: rich-text }
 
   - name: site
@@ -115,7 +114,7 @@ content:
       - { name: intro, label: Home page introduction, type: text, required: true }
       - { name: photo, label: Home page portrait, type: image, options: { media: images, path: public/images/about }, description: A cut-out photo with a transparent background works best. }
       - { name: email, label: Email, type: string, required: true }
-      - { name: cv, label: CV, type: file, options: { media: files, path: public/files/cv }, description: Upload a PDF to add a CV link to the home and About pages. }
+      - { name: cv, label: CV, type: file, options: { media: files, path: public/files/cv }, description: Upload a PDF to add CV to the menu. }
       - { name: substack, label: Newsletter address, type: string, required: true }
       - { name: umami, label: Analytics website ID, type: string, description: 'The Website ID from Umami Cloud (Settings → Websites → Edit). Leave empty to turn visitor counts off.' }
       - name: links

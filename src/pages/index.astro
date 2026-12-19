@@ -14,7 +14,7 @@ const recent = [
   ...(await getCollection('papers')),
   ...(await getCollection('talks')),
 ].sort(byDateDesc);
-const FIRST = 8; // shown at first; "Show More" adds this many again
+const BATCH = 8; // items shown at first, and added by each "Show More"
 ---
 <Base>
   <section class="hero" aria-label="Introduction">
@@ -33,24 +33,23 @@ const FIRST = 8; // shown at first; "Show More" adds this many again
 
   <div class="frame">
     {site.press.length > 0 && (
-      <section class="band press-band">
-        <div class="label"><h2>Covered In</h2></div>
-        <div class="body wide press">
+      <section class="press-section">
+        <h2 class="section-title">Covered In</h2>
+        <div class="press">
           {site.press.map((p) => <a href={p.url} title={p.outlet}><img src={p.logo} alt={p.outlet} /></a>)}
         </div>
       </section>
     )}
 
-
     <section class="recent">
       <h2 class="section-title">Recent Work</h2>
       <ul class="cards" id="feed">
         {recent.map((item, i) =>
-          item.collection === 'writing' ? <WritingCard post={item} hidden={i >= FIRST} /> :
-          item.collection === 'papers' ? <PaperCard paper={item} hidden={i >= FIRST} /> :
-          <TalkCard talk={item} hidden={i >= FIRST} />)}
+          item.collection === 'writing' ? <WritingCard post={item} hidden={i >= BATCH} /> :
+          item.collection === 'papers' ? <PaperCard paper={item} hidden={i >= BATCH} /> :
+          <TalkCard talk={item} hidden={i >= BATCH} />)}
       </ul>
-      {recent.length > FIRST && <p class="feed-more"><button type="button" class="button button-outline" id="show-more">Show More</button></p>}
+      {recent.length > BATCH && <p class="feed-more"><button type="button" class="button button-outline" id="show-more" data-batch={BATCH}>Show More</button></p>}
     </section>
   </div>
 </Base>
@@ -59,8 +58,9 @@ const FIRST = 8; // shown at first; "Show More" adds this many again
   // "Show More" reveals the next batch of the feed; the button goes away once everything is showing.
   const button = document.getElementById('show-more');
   button?.addEventListener('click', () => {
+    const batch = Number(button.dataset.batch);
     const hidden = [...document.querySelectorAll<HTMLElement>('#feed > .card[hidden]')];
-    hidden.slice(0, 8).forEach((el) => (el.hidden = false));
-    if (hidden.length <= 8) button.parentElement!.remove();
+    hidden.slice(0, batch).forEach((card) => (card.hidden = false));
+    if (hidden.length <= batch) button.parentElement!.remove();
   });
 </script>

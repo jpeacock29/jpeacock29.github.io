@@ -30,7 +30,7 @@ Sign up for the free Hobby plan at <https://cloud.umami.is>, add a website with 
 | Papers (one Markdown file each, abstract as the body) | `src/content/papers/` |
 | Talks, panels and podcasts | `src/content/talks/` |
 | Writing (Substack copies and outside pieces) | `src/content/writing/` |
-| About page text and photo | `src/content/pages/about.md` |
+| About page text | `src/content/pages/about.md` |
 | Name, home page intro, email, CV, social links, press logos | `src/data/site.json` |
 | Paper PDFs, slides, CV | `public/files/` |
 | Images | `public/images/` |

@@ -12,7 +12,7 @@ const p = paper.data;
 const { Content } = await render(paper);
 ---
 <Base title={p.title} image={p.image} description={paper.body?.slice(0, 200)}>
-  <article class="page-col item">
+  <article class="page-col">
     <header class="item-head">
       <h1>{p.title}</h1>
       <p class="byline"><Authors names={p.authors} /></p>

@@ -7,7 +7,7 @@ const { email, class: cls, label } = Astro.props;
 const [user, domain] = email.split('@');
 const enc = (s: string) => [...s].reverse().join('');
 ---
-<a href="/about/#contact" class={cls} data-mu={enc(user)} data-md={enc(domain)} aria-label={label ?? 'Email'}><slot /></a>
+<a href="/about/" class={cls} data-mu={enc(user)} data-md={enc(domain)} aria-label={label ?? 'Email'}><slot /></a>
 <script>
   const dec = (s: string) => [...s].reverse().join('');
   const arm = (a: HTMLAnchorElement) => {
