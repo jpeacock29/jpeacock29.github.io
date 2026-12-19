@@ -48,8 +48,8 @@ const recent = [
       <ul class="cards">
         {recent.map((item) =>
           item.collection === 'writing' ? <WritingCard post={item} /> :
-          item.collection === 'papers' ? <PaperCard paper={item} showYear /> :
-          <TalkCard talk={item} showYear />)}
+          item.collection === 'papers' ? <PaperCard paper={item} /> :
+          <TalkCard talk={item} />)}
       </ul>
     </section>
   </div>

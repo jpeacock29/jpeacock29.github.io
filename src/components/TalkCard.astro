@@ -1,8 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Thumb from './Thumb.astro';
-interface Props { talk: CollectionEntry<'talks'>; showYear?: boolean }
-const { talk, showYear = false } = Astro.props;
+interface Props { talk: CollectionEntry<'talks'> }
+const { talk } = Astro.props;
 const t = talk.data;
 const href = t.video ?? t.link ?? t.slides;
 ---
@@ -10,6 +10,6 @@ const href = t.video ?? t.link ?? t.slides;
   <Thumb image={t.image} video={t.video} kind={t.kind} fit={t.kind === 'Podcast' ? 'contain' : 'cover'} />
   <div class="card-text">
     <h3 class="card-title">{href ? <a href={href}>{t.title}</a> : <a href={`/talks/${talk.id}/`}>{t.title}</a>}</h3>
-    <p class="card-meta">{t.kind} · <i>{t.event}</i>{showYear && ` · ${t.date.getUTCFullYear()}`}</p>
+    <p class="card-meta"><i>{t.event}</i> · {t.kind} · {t.date.getUTCFullYear()}</p>
   </div>
 </li>

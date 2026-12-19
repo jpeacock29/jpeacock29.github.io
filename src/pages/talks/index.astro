@@ -8,6 +8,6 @@ const talks = (await getCollection('talks')).sort(byDateDesc);
 <Base title="Talks" description="Talks, panels and podcast appearances by Jacob R. Peacock.">
   <div class="page-col">
     <h1 class="visually-hidden">Talks</h1>
-    <ul class="cards">{talks.map((t) => <TalkCard talk={t} showYear />)}</ul>
+    <ul class="cards">{talks.map((t) => <TalkCard talk={t} />)}</ul>
   </div>
 </Base>

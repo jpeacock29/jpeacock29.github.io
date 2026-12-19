@@ -3,8 +3,8 @@ import type { CollectionEntry } from 'astro:content';
 import Authors from './Authors.astro';
 import Thumb from './Thumb.astro';
 import { doiUrl, slug } from '../lib/format';
-interface Props { paper: CollectionEntry<'papers'>; showYear?: boolean }
-const { paper, showYear = false } = Astro.props;
+interface Props { paper: CollectionEntry<'papers'> }
+const { paper } = Astro.props;
 const p = paper.data;
 // The title opens the paper itself: our PDF, then the publisher's page, then the DOI.
 const href = p.pdf ?? p.link ?? (p.doi ? doiUrl(p.doi) : `/papers/${paper.id}/`);
@@ -20,7 +20,7 @@ const expandable = Boolean(abstract || p.doi || p.code);
       <details class="card-more">
         {/* The journal line itself opens the abstract; the chevron shows it can. */}
         <summary class="card-meta">
-          {p.venue && <><i>{p.venue}</i>{' · '}</>}{p.type}{showYear && ` · ${p.date.getUTCFullYear()}`}
+          {p.venue && <><i>{p.venue}</i>{' · '}</>}{p.type} · {p.date.getUTCFullYear()}
           <svg class="chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span class="visually-hidden">Show abstract</span>
         </summary>
@@ -31,7 +31,7 @@ const expandable = Boolean(abstract || p.doi || p.code);
         </p>
       </details>
     ) : (
-      <p class="card-meta">{p.venue && <><i>{p.venue}</i>{' · '}</>}{p.type}{showYear && ` · ${p.date.getUTCFullYear()}`}</p>
+      <p class="card-meta">{p.venue && <><i>{p.venue}</i>{' · '}</>}{p.type} · {p.date.getUTCFullYear()}</p>
     )}
   </div>
 </li>

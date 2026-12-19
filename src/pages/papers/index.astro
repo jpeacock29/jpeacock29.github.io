@@ -30,7 +30,7 @@ const rows = [
         </div>
       ))}
     </div>
-    <ul class="cards">{papers.map((p) => <PaperCard paper={p} showYear />)}</ul>
+    <ul class="cards">{papers.map((p) => <PaperCard paper={p} />)}</ul>
     <p class="empty-note" id="no-match" hidden>No papers match both filters. Choose <strong>All</strong> in one of the rows.</p>
   </div>
 </Base>
