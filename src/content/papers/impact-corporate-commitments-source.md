@@ -9,6 +9,7 @@ venue: The Humane League Labs
 type: Preregistration
 topics:
 - Animal advocacy
+doi: 10.17605/osf.io/vte94
 pdf: /files/papers/Mendez-2020-Impact-Corporate-Commitments.pdf
 link: https://osf.io/vte94/
 image: /images/papers/impact-corporate-commitments-source.webp
