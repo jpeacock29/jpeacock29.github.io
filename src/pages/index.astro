@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import PaperCard from '../components/PaperCard.astro';
 import TalkCard from '../components/TalkCard.astro';
 import WritingCard from '../components/WritingCard.astro';
-import Social from '../components/Social.astro';
 import EmailLink from '../components/EmailLink.astro';
 import { getCollection, getEntry } from 'astro:content';
 import { byDateDesc } from '../lib/format';
@@ -20,13 +19,12 @@ const recent = [
   <section class="hero" aria-label="Introduction">
     <div class="frame hero-inner">
       <div class="hero-text">
-        <h1>{site.name}</h1>
+        <h1 class="visually-hidden">{site.name}</h1>
         <p>{site.intro}</p>
         <div class="hero-actions">
           <a class="button button-light" href={`${site.substack}/subscribe`}>Subscribe</a>
           <EmailLink email={site.email} class="button button-ghost" label="Email Me">Email Me</EmailLink>
         </div>
-        <Social size={22} />
       </div>
       {site.photo && <div class="hero-portrait"><img src={site.photo} alt="Jacob R. Peacock" width="900" height="1161" /></div>}
     </div>

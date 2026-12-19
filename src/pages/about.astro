@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Social from '../components/Social.astro';
 import { getEntry, render } from 'astro:content';
 const about = (await getEntry('pages', 'about'))!;
 const { Content } = await render(about);
@@ -9,4 +10,5 @@ const { Content } = await render(about);
     <h1 class="visually-hidden">About</h1>
     <Content />
   </article>
+  <div class="about-social"><Social size={24} /></div>
 </Base>
