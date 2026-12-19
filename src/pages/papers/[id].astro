@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Authors from '../../components/Authors.astro';
 import { getCollection, render } from 'astro:content';
-import { doiUrl, fmtDate } from '../../lib/format';
+import { doiUrl } from '../../lib/format';
 
 export async function getStaticPaths() {
   return (await getCollection('papers')).map((paper) => ({ params: { id: paper.id }, props: { paper } }));
@@ -10,38 +10,23 @@ export async function getStaticPaths() {
 const { paper } = Astro.props;
 const p = paper.data;
 const { Content } = await render(paper);
-const hasAbstract = Boolean(paper.body?.trim());
 ---
 <Base title={p.title} image={p.image} description={paper.body?.slice(0, 200)}>
-  <article>
-    <header class="band first item-head">
-      <div class="label"><span class="big">{p.date.getUTCFullYear()}</span>{p.type}</div>
-      <div class="body">
-        <h1>{p.title}</h1>
-        <p class="byline"><Authors names={p.authors} /></p>
-        <p class="byline">{p.venue && <><i>{p.venue}</i>, </>}{fmtDate(p.date)}</p>
-        <p class="actions">
-          {p.pdf && <a href={p.pdf}>Read the PDF</a>}
-          {p.link && <a href={p.link}>Read the full report</a>}
-          {p.doi && <a href={doiUrl(p.doi)}>DOI: {p.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, '')}</a>}
-          {p.code && <a href={p.code}>Data and code</a>}
-        </p>
-      </div>
+  <article class="page-col item">
+    <header class="item-head">
+      <h1>{p.title}</h1>
+      <p class="byline"><Authors names={p.authors} /></p>
+      <p class="byline">{p.venue && <><i>{p.venue}</i> · </>}{p.type} · {p.date.getUTCFullYear()}</p>
+      <p class="actions">
+        {p.pdf && <a href={p.pdf}>Read the PDF</a>}
+        {p.link && <a href={p.link}>Read the Full Report</a>}
+        {p.doi && <a href={doiUrl(p.doi)}>DOI {p.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, '')}</a>}
+        {p.code && <a href={p.code}>Data and Code</a>}
+      </p>
     </header>
-    {(hasAbstract || p.image) && (
-      <section class="band">
-        <div class="label">{hasAbstract ? 'Abstract' : ''}</div>
-        <div class="body prose">
-          <Content />
-          {p.image && <figure class="cover"><img src={p.image} alt="" loading="lazy" /></figure>}
-        </div>
-      </section>
-    )}
-    {p.topics.length > 0 && (
-      <section class="band">
-        <div class="label">Topics</div>
-        <div class="body entry-meta">{p.topics.join(', ')}. <a href="/papers/">See all papers</a></div>
-      </section>
-    )}
+    <div class="prose">
+      <Content />
+      {p.image && <figure class="cover"><img src={p.image} alt="" loading="lazy" /></figure>}
+    </div>
   </article>
 </Base>

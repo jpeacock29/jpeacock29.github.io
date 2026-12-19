@@ -12,34 +12,23 @@ const t = talk.data;
 const { Content } = await render(talk);
 const embed = t.video ? embedUrl(t.video) : undefined;
 const others = t.speakers.filter((n) => !isMe(n));
-const hasBody = Boolean(talk.body?.trim());
 ---
 <Base title={t.title} image={t.image}>
-  <article>
-    <header class="band first item-head">
-      <div class="label"><span class="big">{t.date.getUTCFullYear()}</span>{t.kind}</div>
-      <div class="body">
-        <h1>{t.title}</h1>
-        <p class="byline"><i>{t.event}</i>, {fmtDate(t.date)}</p>
-        {others.length > 0 && <p class="byline">With <Authors names={others} /></p>}
-        <p class="actions">
-          {t.video && !embed && <a href={t.video}>Watch</a>}
-          {t.link && <a href={t.link}>{t.kind === 'Podcast' ? 'Listen' : 'Open the recording'}</a>}
-          {t.slides && <a href={t.slides}>Slides (PDF)</a>}
-        </p>
-      </div>
+  <article class="page-col item">
+    <header class="item-head">
+      <h1>{t.title}</h1>
+      {others.length > 0 && <p class="byline">With <Authors names={others} /></p>}
+      <p class="byline"><i>{t.event}</i> · {t.kind} · {fmtDate(t.date)}</p>
+      <p class="actions">
+        {t.video && !embed && <a href={t.video}>Watch</a>}
+        {t.link && <a href={t.link}>{t.kind === 'Podcast' ? 'Listen' : 'Open the Recording'}</a>}
+        {t.slides && <a href={t.slides}>Slides (PDF)</a>}
+      </p>
     </header>
-    {(embed || hasBody || t.image) && <section class="band">
-      <div class="label">{embed ? 'Recording' : hasBody ? 'About' : ''}</div>
-      <div class="body prose">
-        {embed && <div class="video"><iframe src={embed} title={`Video: ${t.title}`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>}
-        <Content />
-        {!embed && t.image && <figure class="cover"><img src={t.image} alt="" loading="lazy" /></figure>}
-      </div>
-    </section>}
-    <section class="band">
-      <div class="label"></div>
-      <div class="body"><p class="more"><a href="/talks/">See all talks</a></p></div>
-    </section>
+    <div class="prose">
+      {embed && <div class="video"><iframe src={embed} title={`Video: ${t.title}`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>}
+      <Content />
+      {!embed && t.image && <figure class="cover"><img src={t.image} alt="" loading="lazy" /></figure>}
+    </div>
   </article>
 </Base>

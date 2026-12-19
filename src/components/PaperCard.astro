@@ -15,7 +15,7 @@ const expandable = Boolean(abstract || p.doi || p.code);
   <Thumb image={p.image} kind={p.type} fit="contain" />
   <div class="card-text">
     <h3 class="card-title"><a href={href}>{p.title}</a></h3>
-    <p class="card-meta"><Authors names={p.authors} /></p>
+    <p class="card-meta"><Authors names={p.authors} max={6} /></p>
     {expandable ? (
       <details class="card-more">
         {/* The journal line itself opens the abstract; the chevron shows it can. */}

@@ -1,8 +1,12 @@
 ---
 import { isMe } from '../lib/format';
-interface Props { names: string[] }
-const { names } = Astro.props;
+// `max` shortens long lists on cards: the first three authors, then you, then "et al."
+// The full list is always on the paper's own page.
+interface Props { names: string[]; max?: number }
+const { names: all, max } = Astro.props;
+const long = max !== undefined && all.length > max;
+const names = long ? [...all.slice(0, 3), ...all.slice(3).filter(isMe)] : all;
 ---
 {names.map((n, i) => (
-  <>{i > 0 && (i === names.length - 1 ? (names.length > 2 ? ', and ' : ' and ') : ', ')}{isMe(n) ? <span class="me">{n}</span> : n}</>
-))}
+  <>{i > 0 && (long ? ', ' : i === names.length - 1 ? (names.length > 2 ? ', and ' : ' and ') : ', ')}{isMe(n) ? <span class="me">{n}</span> : n}</>
+))}{long && ', et al.'}

@@ -12,24 +12,18 @@ const site = (await getEntry('site', 'site'))!.data;
 const { Content } = await render(post);
 ---
 <Base title={w.title} description={w.subtitle} image={w.image}>
-  <article>
-    <header class="band first item-head">
-      <div class="label"><span class="big">{w.date.getUTCFullYear()}</span>{w.publication}</div>
-      <div class="body">
-        <h1>{w.title}</h1>
-        {w.subtitle && <p class="sub">{w.subtitle}</p>}
-        <p class="byline"><time datetime={w.date.toISOString()}>{fmtDate(w.date)}</time></p>
-      </div>
+  <article class="page-col item">
+    <header class="item-head">
+      <h1>{w.title}</h1>
+      {w.subtitle && <p class="sub">{w.subtitle}</p>}
+      <p class="byline"><i>{w.publication}</i> · Post · <time datetime={w.date.toISOString()}>{fmtDate(w.date)}</time></p>
     </header>
-    <section class="band">
-      <div class="label"></div>
-      <div class="body prose">
-        <Content />
-        <p class="note">
-          {w.url ? <>First published in <a href={w.url}>{w.publication}</a>. </> : null}
-          <a href={`${site.substack}/subscribe`}>Subscribe to the newsletter</a> to get new posts by email.
-        </p>
-      </div>
-    </section>
+    <div class="prose">
+      <Content />
+      <p class="note">
+        {w.url ? <>First published in <a href={w.url}>{w.publication}</a>. </> : null}
+        <a href={`${site.substack}/subscribe`}>Subscribe to the newsletter</a> to get new posts by email.
+      </p>
+    </div>
   </article>
 </Base>
