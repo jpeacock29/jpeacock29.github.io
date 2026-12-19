@@ -25,7 +25,7 @@ const talks = (await getCollection('talks')).sort(byDateDesc).slice(0, 3);
         </div>
         <Social size={22} />
       </div>
-      {site.photo && <img class="hero-photo" src={site.photo} alt="Jacob R. Peacock" width="900" height="1161" />}
+      {site.photo && <div class="hero-portrait"><img src={site.photo} alt="Jacob R. Peacock" width="900" height="1161" /></div>}
     </div>
   </section>
 
