@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 const oldPaper = (from, to) => [`/publication/${from}`, `/papers/${to}/`];
 
 export default defineConfig({
-  site: 'https://jacobpeacock.com',
+  site: 'https://www.jacobpeacock.com',
   build: { assets: 'assets' },
   redirects: Object.fromEntries([
     ['/publication', '/papers/'],

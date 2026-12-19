@@ -60,9 +60,14 @@ pages; the list is in `astro.config.mjs`.
 The new site is built on the `astro-site` branch. The old Hugo site keeps running
 from `master` until these steps are done:
 
-1. In the repository on GitHub: **Settings → Branches**, rename `master` to `hugo-archive`.
-2. Rename `astro-site` to `main`, and make `main` the default branch.
-3. **Settings → Pages → Build and deployment → Source**: choose **GitHub Actions**.
-   Check that the custom domain still says `jacobpeacock.com` and **Enforce HTTPS** is on.
-4. **Actions** tab → **Build and deploy** → **Run workflow**.
-5. In Pages CMS, make sure it is editing the `main` branch.
+1. **DNS, at Squarespace** (Domains → jacobpeacock.com → DNS): replace the two old
+   `A` records for `@` (192.30.252.153 and .154, retired by GitHub in 2018 and without
+   HTTPS) with four `A` records for `@`: 185.199.108.153, 185.199.109.153,
+   185.199.110.153 and 185.199.111.153. Leave the `www` CNAME to `jpeacock29.github.io`
+   as it is. This can be done any time; the old site keeps working.
+2. In the repository on GitHub: **Settings → Branches**, rename `master` to `hugo-archive`.
+3. Rename `astro-site` to `main`, and make `main` the default branch.
+4. **Settings → Pages → Build and deployment → Source**: choose **GitHub Actions**.
+   Check that the custom domain still says `www.jacobpeacock.com` and **Enforce HTTPS** is on.
+5. **Actions** tab → **Build and deploy** → **Run workflow**.
+6. In Pages CMS, switch to the `main` branch.
