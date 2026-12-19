@@ -5,7 +5,7 @@ authors:
 - Jacob R. Peacock
 - Jayisha Dhargawe
 - Hailey Sherman
-- Ariel Green
+- Seth Ariel Green
 - Maya B. Mathur
 date: '2026-08-19'
 venue: SocArXiv
