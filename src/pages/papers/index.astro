@@ -18,13 +18,15 @@ const rows = [
 <Base title="Papers" description="Papers, white papers and preregistrations by Jacob R. Peacock.">
   <section class="band first">
     <div class="label"><h1 class="page-title">Papers</h1><span data-count>{papers.length} papers</span></div>
-    <div class="body">
+    <div class="body wide">
       <div class="filters" id="filters">
         {rows.map((row) => (
           <div class="filter-row" role="group" aria-label={`Filter by ${row.label.toLowerCase()}`} data-category={row.key} data-default={row.initial}>
             <span class="filter-label">{row.label}</span>
-            <button type="button" data-tag="" data-label="All" aria-pressed="false">All</button>
-            {row.options.map((o) => <button type="button" data-tag={slug(o)} data-label={o} aria-pressed="false">{o}</button>)}
+            <div class="filter-chips">
+              <button type="button" data-tag="" aria-pressed="false">All <span class="n"></span></button>
+              {row.options.map((o) => <button type="button" data-tag={slug(o)} aria-pressed="false">{o} <span class="n"></span></button>)}
+            </div>
           </div>
         ))}
       </div>
@@ -71,7 +73,7 @@ const rows = [
       for (const b of row.querySelectorAll<HTMLButtonElement>('button')) {
         const tag = b.dataset.tag!;
         const n = cards.filter((c) => matches(c, { ...choice, [cat]: tag })).length;
-        b.textContent = `${b.dataset.label} (${n})`;
+        b.querySelector('.n')!.textContent = String(n);
         b.setAttribute('aria-pressed', String(tag === choice[cat]));
         b.disabled = tag !== '' && n === 0;
       }
