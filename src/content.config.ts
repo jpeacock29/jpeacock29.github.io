@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { titleCase } from './lib/format';
 
 // Empty strings come from the click-to-edit dashboard when a field is cleared.
 const optional = () => z.string().optional().transform((v) => v || undefined);
@@ -43,7 +44,7 @@ const talks = defineCollection({
 const writing = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/writing' }),
   schema: z.object({
-    title: z.string(),
+    title: z.string().transform(titleCase), // Substack titles come in sentence case
     subtitle: optional(),
     date: z.coerce.date(),
     publication: z.string().default('Alternative Perspective'),

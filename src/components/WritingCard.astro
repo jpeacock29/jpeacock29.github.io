@@ -1,12 +1,12 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Thumb from './Thumb.astro';
-interface Props { post: CollectionEntry<'writing'> }
-const { post } = Astro.props;
+interface Props { post: CollectionEntry<'writing'>; hidden?: boolean }
+const { post, hidden = false } = Astro.props;
 const w = post.data;
 const href = w.external && w.url ? w.url : `/writing/${post.id}/`;
 ---
-<li class="card">
+<li class="card" hidden={hidden}>
   <Thumb image={w.image} kind="Essay" />
   <div class="card-text">
     <h3 class="card-title"><a href={href}>{w.title}</a></h3>

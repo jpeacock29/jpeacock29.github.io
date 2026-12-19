@@ -1,12 +1,12 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Thumb from './Thumb.astro';
-interface Props { talk: CollectionEntry<'talks'> }
-const { talk } = Astro.props;
+interface Props { talk: CollectionEntry<'talks'>; hidden?: boolean }
+const { talk, hidden = false } = Astro.props;
 const t = talk.data;
 const href = t.video ?? t.link ?? t.slides;
 ---
-<li class="card">
+<li class="card" hidden={hidden}>
   <Thumb image={t.image} video={t.video} kind={t.kind} fit={t.kind === 'Podcast' ? 'contain' : 'cover'} />
   <div class="card-text">
     <h3 class="card-title">{href ? <a href={href}>{t.title}</a> : <a href={`/talks/${talk.id}/`}>{t.title}</a>}</h3>

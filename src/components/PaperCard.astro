@@ -3,15 +3,15 @@ import type { CollectionEntry } from 'astro:content';
 import Authors from './Authors.astro';
 import Thumb from './Thumb.astro';
 import { doiUrl, slug } from '../lib/format';
-interface Props { paper: CollectionEntry<'papers'> }
-const { paper } = Astro.props;
+interface Props { paper: CollectionEntry<'papers'>; hidden?: boolean }
+const { paper, hidden = false } = Astro.props;
 const p = paper.data;
 // The title opens the paper itself: our PDF, then the publisher's page, then the DOI.
 const href = p.pdf ?? p.link ?? (p.doi ? doiUrl(p.doi) : `/papers/${paper.id}/`);
 const abstract = paper.body?.trim();
 const expandable = Boolean(abstract || p.doi || p.code);
 ---
-<li class="card" data-format={slug(p.type)} data-topics={p.topics.map(slug).join(' ')}>
+<li class="card" hidden={hidden} data-format={slug(p.type)} data-topics={p.topics.map(slug).join(' ')}>
   <Thumb image={p.image} kind={p.type} fit="contain" />
   <div class="card-text">
     <h3 class="card-title"><a href={href}>{p.title}</a></h3>
