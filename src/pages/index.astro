@@ -50,7 +50,7 @@ const talks = (await getCollection('talks')).sort(byDateDesc).slice(0, 3);
     )}
 
     <section class="band">
-      <div class="label"><h2>Recent papers</h2></div>
+      <div class="label"><h2>Papers</h2></div>
       <div class="body">
         <ul class="cards">{papers.slice(0, 4).map((p) => <PaperCard paper={p} showYear />)}</ul>
         <p class="more"><a href="/papers/">All {papers.length} papers</a></p>

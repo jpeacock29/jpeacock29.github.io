@@ -113,12 +113,18 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
 .band > .body.wide { max-width: none; }
 .page-title { font-family: var(--serif); font-size: var(--step-2); color: var(--ink); font-weight: 500; margin-bottom: 0.3rem; }
 
-.press { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.75rem; }
-.press a { display: block; line-height: 0; opacity: 0.7; }
+.press { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 1.25rem 0.5rem; }
+.press a { display: grid; place-items: center; width: 8rem; height: 2.75rem; opacity: 0.72; }
 .press a:hover { opacity: 1; }
-.press img { height: 2.2rem; width: auto; max-width: 9rem; object-fit: contain; filter: grayscale(1); }
-.press img[src$="sentient.svg"] { height: 1.3rem; }
-.press img[src$="abc-news.svg"] { height: 1.9rem; }
+.press img { max-width: 6.5rem; max-height: 2.3rem; width: auto; height: auto; filter: grayscale(1); }
+.press img[src$="sentient.svg"] { max-height: 1.35rem; }
+.press img[src$="abc-news.svg"] { max-height: 1.85rem; }
+/* Below wide screens the heading sits above the logos and everything is centred. */
+@media (max-width: 1100px) {
+  .press-band { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .press-band > .label { padding: 0 0 1.1rem; }
+  .press-band .press { justify-content: center; }
+}
 
 .more { margin: 1.25rem 0 0; font-family: var(--sans); font-size: 0.95rem; }
 
@@ -223,7 +229,14 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
   .item-head { padding: 2rem 0 1.25rem; }
   .item-head .label .big { display: inline; margin-right: 0.5rem; }
   .about-photo { max-width: 9rem; margin-bottom: 1rem; }
-  .site-nav { gap: 1.2rem; }
+  .site-nav { gap: 0.85rem; }
+  .press a { width: 6.3rem; }
+  .band > .body.wide.press { max-width: 21rem; margin: 0 auto; }
+  .press img { max-width: 5.3rem; max-height: 2rem; }
+  .press img[src$="sentient.svg"] { max-height: 1.1rem; }
+  .press img[src$="abc-news.svg"] { max-height: 1.55rem; }
+  .home .site-name { display: none; }
+  .header-inner { row-gap: 0.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
