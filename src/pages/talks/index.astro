@@ -2,17 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import TalkCard from '../../components/TalkCard.astro';
 import { getCollection } from 'astro:content';
-import { byDateDesc, byYear } from '../../lib/format';
+import { byDateDesc } from '../../lib/format';
 const talks = (await getCollection('talks')).sort(byDateDesc);
 ---
 <Base title="Talks" description="Talks, panels and podcast appearances by Jacob R. Peacock.">
   <section class="band first">
     <div class="label"><h1 class="page-title">Talks</h1>{talks.length} talks, panels and podcasts</div>
   </section>
-  {byYear(talks).map(([year, items]) => (
-    <section class="year-group">
-      <h2 class="year">{year}</h2>
-      <ul class="cards">{items.map((t) => <TalkCard talk={t} />)}</ul>
-    </section>
-  ))}
+  <section class="listing">
+    <ul class="cards">{talks.map((t) => <TalkCard talk={t} showYear />)}</ul>
+  </section>
 </Base>

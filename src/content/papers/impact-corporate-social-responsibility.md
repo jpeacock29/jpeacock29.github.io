@@ -4,6 +4,7 @@ authors:
 - Samara Mendez
 - Jacob R. Peacock
 date: '2023-12-13'
+venue: Rethink Priorities
 type: White paper
 topics:
 - Animal advocacy

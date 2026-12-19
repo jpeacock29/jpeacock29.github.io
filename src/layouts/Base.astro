@@ -31,8 +31,8 @@ const desc = description ?? site.intro;
     <meta property="og:description" content={desc} />
     <meta property="og:type" content="website" />
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
-    {site.goatcounter && (
-      <script is:inline async data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
+    {site.umami && (
+      <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={site.umami}></script>
     )}
   </head>
   <body class={isHome ? 'home' : undefined}>

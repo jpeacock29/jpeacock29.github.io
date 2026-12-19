@@ -161,10 +161,9 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
 .card-abstract p { margin: 0 0 0.6rem; }
 .card-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin: 0.3rem 0 0; }
 
-/* Lists grouped by year: the year hangs in the margin column. */
-.year-group { display: grid; grid-template-columns: var(--margin) minmax(0, 1fr); column-gap: var(--gap); padding: 1.25rem 0; }
-.year-group + .year-group { border-top: 1px solid var(--rule); }
-.year { font-family: var(--serif); font-size: var(--step-2); color: var(--navy); font-variant-numeric: oldstyle-nums; line-height: 1; padding-top: 0.6rem; font-weight: 400; }
+/* A page's full list: one run of cards, newest first, in the wide column (no year headings). */
+.listing { display: grid; grid-template-columns: var(--margin) minmax(0, 1fr); column-gap: var(--gap); padding: 1.25rem 0; }
+.listing > .cards { grid-column: 2; }
 
 .filters { display: grid; gap: 0.55rem; font-family: var(--sans); font-size: 0.8rem; }
 .filter-row { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: baseline; }
@@ -237,11 +236,11 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
   .hero-photo { max-width: none; width: 100%; max-height: none; margin: 0; align-self: end;
     background: radial-gradient(circle closest-side at 50% 58%, #3d6079 98.5%, transparent 100%); }
   .header-inner { padding-top: 1rem; padding-bottom: 0.9rem; }
-  .band, .year-group { grid-template-columns: minmax(0, 1fr); }
+  .band, .listing { grid-template-columns: minmax(0, 1fr); }
+  .listing > .cards { grid-column: 1; }
   .band { padding: 2rem 0; }
   .band > .label { padding: 0 0 0.9rem; }
-  .year { padding: 0 0 0.75rem; }
-  .card { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.85rem; padding: 0.75rem; }
+    .card { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.85rem; padding: 0.75rem; }
   .thumb { min-height: 5.5rem; }
   .item-head { padding: 2rem 0 1.25rem; }
   .item-head .label .big { display: inline; margin-right: 0.5rem; }

@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PaperCard from '../../components/PaperCard.astro';
 import { getCollection } from 'astro:content';
-import { byDateDesc, byYear, slug } from '../../lib/format';
+import { byDateDesc, slug } from '../../lib/format';
 
 const papers = (await getCollection('papers')).sort(byDateDesc);
 // Most common first, so the rows read in order of how much there is.
@@ -32,12 +32,9 @@ const rows = [
       </div>
     </div>
   </section>
-  {byYear(papers).map(([year, items]) => (
-    <section class="year-group" data-year>
-      <h2 class="year">{year}</h2>
-      <ul class="cards">{items.map((p) => <PaperCard paper={p} />)}</ul>
-    </section>
-  ))}
+  <section class="listing">
+    <ul class="cards">{papers.map((p) => <PaperCard paper={p} showYear />)}</ul>
+  </section>
   <section class="band" id="no-match" hidden>
     <div class="label"></div>
     <div class="body"><p>No papers match both filters. Choose <strong>All</strong> in one of the rows.</p></div>
@@ -51,7 +48,6 @@ const rows = [
   // The choice lives in the address (#format=…&topic=…), so a filtered view can be shared.
   const rows = [...document.querySelectorAll<HTMLElement>('.filter-row')];
   const cards = [...document.querySelectorAll<HTMLElement>('.card')];
-  const groups = [...document.querySelectorAll<HTMLElement>('[data-year]')];
   const count = document.querySelector('[data-count]')!;
   const empty = document.getElementById('no-match')!;
 
@@ -80,7 +76,6 @@ const rows = [
     }
     let shown = 0;
     for (const c of cards) { c.hidden = !matches(c, choice); if (!c.hidden) shown++; }
-    for (const g of groups) g.hidden = !g.querySelector('.card:not([hidden])');
     empty.hidden = shown > 0;
     count.textContent = `${shown} of ${cards.length} papers`;
   }

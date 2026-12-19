@@ -8,6 +8,7 @@ date: '2023-04-01'
 venue: Rethink Priorities
 type: White paper
 topics:
+- Alternative proteins
 - Animal advocacy
 link: https://rethinkpriorities.org/publications/inconsistent-evidence-for-price-substitution
 image: /images/papers/inconsistent-evidence-price-substitution.webp

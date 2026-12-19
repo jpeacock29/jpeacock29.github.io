@@ -28,7 +28,6 @@ const expandable = Boolean(abstract || p.doi || p.code);
         <p class="card-links">
           {p.doi && <a href={doiUrl(p.doi)}>DOI {p.doi}</a>}
           {p.code && <a href={p.code}>Data and code</a>}
-          <a href={`/papers/${paper.id}/`}>Permalink</a>
         </p>
       </details>
     ) : (

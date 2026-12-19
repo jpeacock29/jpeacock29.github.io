@@ -21,7 +21,7 @@ on that post. To list a piece published somewhere else, add a Writing entry, fil
 
 ## Visitor counts
 
-Sign up at <https://www.goatcounter.com> (free for non-commercial sites), choose a code such as `jacobpeacock`, then enter it under **Site settings → Analytics code** in the dashboard. Counts appear at `https://<code>.goatcounter.com`. GitHub Pages itself does not count visitors.
+Sign up for the free Hobby plan at <https://cloud.umami.is>, add a website with the domain `jacobpeacock.com`, and copy its **Website ID**. Paste that under **Site settings → Analytics website ID** in the dashboard and save; counts start once the site rebuilds. Umami sets no cookies, so no cookie banner is needed. GitHub Pages itself does not count visitors.
 
 ## Where things live
 

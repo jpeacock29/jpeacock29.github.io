@@ -68,7 +68,7 @@ const site = defineCollection({
     email: z.string(),
     cv: optional(),
     substack: z.string(),
-    goatcounter: optional(), // GoatCounter site code, e.g. 'jacobpeacock' for jacobpeacock.goatcounter.com
+    umami: optional(), // Umami Cloud website ID (a UUID); empty turns visitor counts off
     links: z.array(z.object({ label: z.string(), url: z.string() })),
     press: z.array(z.object({ outlet: z.string(), logo: z.string(), url: z.string() })),
   }),

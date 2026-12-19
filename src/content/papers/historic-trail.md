@@ -3,6 +3,7 @@ title: 𝘏𝘢𝘥𝘳𝘰𝘴𝘢𝘶𝘳𝘶𝘴 𝘧𝘰𝘶𝘭𝘬𝘪𝘪
 authors:
 - Jacob R. Peacock
 date: '2010-01-01'
+venue: Independent
 type: White paper
 topics:
 - Biology

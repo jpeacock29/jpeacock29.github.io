@@ -9,6 +9,7 @@ date: '2026-04-12'
 venue: Food Quality and Preference
 type: Journal article
 topics:
+- Alternative proteins
 - Animal advocacy
 doi: 10.1016/j.foodqual.2026.105931
 pdf: /files/papers/Hope-2026-Effects-adding-plant-based-menu-options-meat-selection-frequency.pdf

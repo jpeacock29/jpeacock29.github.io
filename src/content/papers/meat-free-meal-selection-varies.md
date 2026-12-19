@@ -7,6 +7,7 @@ date: '2023-02-01'
 venue: Open Science Framework
 type: White paper
 topics:
+- Alternative proteins
 - Animal advocacy
 doi: 10.31219/osf.io/z8vdu
 pdf: /files/papers/Shah-2023-Meat-free-Meal-Selection.pdf

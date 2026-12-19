@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import WritingCard from '../../components/WritingCard.astro';
 import { getCollection, getEntry } from 'astro:content';
-import { byDateDesc, byYear } from '../../lib/format';
+import { byDateDesc } from '../../lib/format';
 const site = (await getEntry('site', 'site'))!.data;
 const posts = (await getCollection('writing')).sort(byDateDesc);
 ---
@@ -16,10 +16,9 @@ const posts = (await getCollection('writing')).sort(byDateDesc);
   {posts.length === 0 && (
     <section class="band"><div class="label"></div><div class="body"><p>New posts appear here the day after they go out on Substack.</p></div></section>
   )}
-  {byYear(posts).map(([year, items]) => (
-    <section class="year-group">
-      <h2 class="year">{year}</h2>
-      <ul class="cards">{items.map((p) => <WritingCard post={p} />)}</ul>
+  {posts.length > 0 && (
+    <section class="listing">
+      <ul class="cards">{posts.map((p) => <WritingCard post={p} />)}</ul>
     </section>
-  ))}
+  )}
 </Base>

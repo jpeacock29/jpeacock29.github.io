@@ -5,6 +5,7 @@ authors:
 - Katie Smith
 - Maya Kutz
 date: '2017-04-07'
+venue: Independent
 type: White paper
 topics:
 - Environmental science
