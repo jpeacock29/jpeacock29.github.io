@@ -36,7 +36,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* Always keep room for the scrollbar, so pages don't shift sideways when one appears. */
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font-family: var(--serif); font-size: var(--step-0); font-optical-sizing: auto;
