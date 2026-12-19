@@ -115,8 +115,10 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
 .press a { display: grid; place-items: center; width: 8rem; height: 2.75rem; opacity: 0.72; }
 .press a:hover { opacity: 1; }
 .press img { max-width: 6.5rem; max-height: 2.3rem; width: auto; height: auto; filter: grayscale(1); }
-.press img[src$="sentient.svg"] { max-height: 1.35rem; }
-.press img[src$="abc-news.svg"] { max-height: 1.85rem; }
+/* Per-logo sizes, set by eye so the five read as equally weighted. */
+.press img[src$="ap.png"] { max-height: 2.15rem; }
+.press img[src$="sentient.svg"] { max-height: 1.45rem; max-width: 7.2rem; }
+.press img[src$="abc-news.svg"] { max-height: 2.05rem; }
 /* The heading sits centred above the logos, matching "Recent Work" below. */
 .press-band { grid-template-columns: minmax(0, 1fr); text-align: center; padding-bottom: 1.5rem; }
 .press-band > .label { padding: 0 0 1.25rem; }
@@ -257,8 +259,9 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
   .press a { width: 6.3rem; }
   .band > .body.wide.press { max-width: 21rem; margin: 0 auto; }
   .press img { max-width: 5.3rem; max-height: 2rem; }
-  .press img[src$="sentient.svg"] { max-height: 1.1rem; }
-  .press img[src$="abc-news.svg"] { max-height: 1.55rem; }
+  .press img[src$="ap.png"] { max-height: 1.85rem; }
+  .press img[src$="sentient.svg"] { max-height: 1.18rem; max-width: 6rem; }
+  .press img[src$="abc-news.svg"] { max-height: 1.72rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
