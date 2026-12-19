@@ -12,7 +12,7 @@ const abstract = paper.body?.trim();
 const expandable = Boolean(abstract || p.doi || p.code);
 ---
 <li class="card" data-format={slug(p.type)} data-topics={p.topics.map(slug).join(' ')}>
-  <Thumb image={p.image} kind={p.type} />
+  <Thumb image={p.image} kind={p.type} fit="contain" />
   <div class="card-text">
     <h3 class="card-title"><a href={href}>{p.title}</a></h3>
     <p class="card-meta"><Authors names={p.authors} /></p>

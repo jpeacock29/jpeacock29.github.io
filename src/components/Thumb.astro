@@ -1,10 +1,11 @@
 ---
 // Card thumbnail: the item's image, a YouTube still, or a plain tile naming the kind.
-interface Props { image?: string; video?: string; kind: string }
-const { image, video, kind } = Astro.props;
+// fit="contain" shows a whole figure or chart; the default crops photos to fill the box.
+interface Props { image?: string; video?: string; kind: string; fit?: 'contain' | 'cover' }
+const { image, video, kind, fit = 'cover' } = Astro.props;
 const yt = video?.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/)?.[1];
 const src = image ?? (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : undefined);
 ---
-<div class="thumb" aria-hidden="true">
+<div class={`thumb thumb-${fit}`} aria-hidden="true">
   {src ? <img src={src} alt="" loading="lazy" /> : <span class="thumb-kind">{kind}</span>}
 </div>
