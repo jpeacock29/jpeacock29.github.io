@@ -19,6 +19,10 @@ on this site without Substack overwriting it, untick **Keep in sync with Substac
 on that post. To list a piece published somewhere else, add a Writing entry, fill in
 **Original link**, and tick **Link out instead of copying the text here**.
 
+## Visitor counts
+
+Sign up at <https://www.goatcounter.com> (free for non-commercial sites), choose a code such as `jacobpeacock`, then enter it under **Site settings → Analytics code** in the dashboard. Counts appear at `https://<code>.goatcounter.com`. GitHub Pages itself does not count visitors.
+
 ## Where things live
 
 | What | Where |
