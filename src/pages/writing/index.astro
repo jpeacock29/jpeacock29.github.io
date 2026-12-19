@@ -1,15 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import WritingCard from '../../components/WritingCard.astro';
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { byDateDesc } from '../../lib/format';
-const site = (await getEntry('site', 'site'))!.data;
 const posts = (await getCollection('writing')).sort(byDateDesc);
 ---
 <Base title="Writing" description="Essays and posts by Jacob R. Peacock, including the Alternative Perspective newsletter.">
   <div class="page-col">
     <h1 class="visually-hidden">Writing</h1>
-    <p class="page-note">Most of my writing first appears in my newsletter, <a href={site.substack}>Alternative Perspective</a>, and is copied here in full.</p>
     {posts.length === 0 ? <p class="empty-note">New posts appear here the day after they go out on Substack.</p> : <ul class="cards">{posts.map((p) => <WritingCard post={p} />)}</ul>}
   </div>
 </Base>

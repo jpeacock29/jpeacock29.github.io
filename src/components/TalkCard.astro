@@ -11,6 +11,5 @@ const href = t.video ?? t.link ?? t.slides;
   <div class="card-text">
     <h3 class="card-title">{href ? <a href={href}>{t.title}</a> : <a href={`/talks/${talk.id}/`}>{t.title}</a>}</h3>
     <p class="card-meta">{t.kind} · <i>{t.event}</i>{showYear && ` · ${t.date.getUTCFullYear()}`}</p>
-    {(t.video || t.link) && <p class="card-meta card-cue">{t.video ? 'Video' : t.kind === 'Podcast' ? 'Audio' : 'Recording'}</p>}
   </div>
 </li>
