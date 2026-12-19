@@ -10,7 +10,7 @@ authors:
 - Maya B. Mathur
 date: '2025-06-30'
 venue: Rethink Priorities
-type: Dataset
+type: Report
 topics:
 - Animal advocacy
 link: https://rethinkpriorities.org/research-area/database-of-sources-investigating-interventions-to-reduce-meat-and-animal-product-consumption/

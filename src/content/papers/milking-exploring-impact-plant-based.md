@@ -5,7 +5,7 @@ authors:
 - Jacob R. Peacock
 date: '2021-06-29'
 venue: The Humane League Labs
-type: White paper
+type: Report
 topics:
 - Alternative proteins
 - Animal advocacy

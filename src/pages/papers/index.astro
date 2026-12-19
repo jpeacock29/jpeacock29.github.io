@@ -8,7 +8,8 @@ const papers = (await getCollection('papers')).sort(byDateDesc);
 // Most common first, so the rows read in order of how much there is.
 const ranked = (values: string[]) =>
   [...new Set(values)].sort((a, b) => values.filter((v) => v === b).length - values.filter((v) => v === a).length || a.localeCompare(b));
-const formats = ranked(papers.map((p) => p.data.type));
+// Journal articles first: they are the default view.
+const formats = ['Journal article', 'Report'].filter((f) => papers.some((p) => p.data.type === f));
 const topics = ranked(papers.flatMap((p) => p.data.topics));
 const rows = [
   { key: 'format', label: 'Format', options: formats, initial: 'journal-article' },

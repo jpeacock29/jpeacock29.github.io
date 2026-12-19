@@ -12,7 +12,7 @@ const papers = defineCollection({
     authors: z.array(z.string()).min(1),
     date: z.coerce.date(),
     venue: optional(),
-    type: z.enum(['Journal article', 'Preprint', 'White paper', 'Preregistration', 'Dataset', 'Thesis']),
+    type: z.enum(['Journal article', 'Report']),
     topics: z.array(z.string()).default([]),
     doi: optional(),
     pdf: optional(),

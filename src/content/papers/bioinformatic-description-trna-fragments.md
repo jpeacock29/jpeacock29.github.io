@@ -5,7 +5,7 @@ authors:
 - Andrey Grigoriev
 date: '2016-12-19'
 venue: Rutgers University
-type: Thesis
+type: Report
 topics:
 - Biology
 pdf: /files/papers/Peacock-2016-Bioinformatic-Description-Trna.pdf

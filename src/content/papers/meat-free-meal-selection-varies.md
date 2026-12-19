@@ -5,7 +5,7 @@ authors:
 - Jacob Robert Peacock
 date: '2023-02-01'
 venue: Open Science Framework
-type: White paper
+type: Report
 topics:
 - Alternative proteins
 - Animal advocacy

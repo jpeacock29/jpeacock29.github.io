@@ -6,7 +6,7 @@ authors:
 - Matt Butner
 date: '2020-01-30'
 venue: The Humane League Labs
-type: Preregistration
+type: Report
 topics:
 - Animal advocacy
 doi: 10.17605/osf.io/vte94

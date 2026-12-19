@@ -6,7 +6,7 @@ authors:
 - Maya Kutz
 date: '2017-04-07'
 venue: Independent
-type: White paper
+type: Report
 topics:
 - Environmental science
 pdf: /files/papers/Peacock-2017-Validation-Visionmaker-Nyc.pdf

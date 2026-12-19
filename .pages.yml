@@ -36,7 +36,7 @@ content:
         label: Type
         type: select
         required: true
-        options: { values: [Journal article, Preprint, White paper, Preregistration, Dataset, Thesis] }
+        options: { values: [Journal article, Report] }
       - name: topics
         label: Topics
         type: select

@@ -9,7 +9,7 @@ authors:
 - Maya B. Mathur
 date: '2026-08-19'
 venue: SocArXiv
-type: Preprint
+type: Report
 topics:
 - Alternative proteins
 - Animal advocacy

@@ -6,7 +6,7 @@ authors:
 - Ben Stevenson
 date: '2023-04-01'
 venue: Rethink Priorities
-type: White paper
+type: Report
 topics:
 - Alternative proteins
 - Animal advocacy

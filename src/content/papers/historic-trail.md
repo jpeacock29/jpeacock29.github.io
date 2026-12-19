@@ -4,7 +4,7 @@ authors:
 - Jacob R. Peacock
 date: '2010-01-01'
 venue: Independent
-type: White paper
+type: Report
 topics:
 - Biology
 pdf: /files/papers/Hadrosaurus-foulkii-Historic-Trail.pdf
