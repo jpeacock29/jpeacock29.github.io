@@ -9,9 +9,12 @@ import { getCollection, getEntry } from 'astro:content';
 import { byDateDesc } from '../lib/format';
 
 const site = (await getEntry('site', 'site'))!.data;
-const papers = (await getCollection('papers')).sort(byDateDesc);
-const writing = (await getCollection('writing')).sort(byDateDesc).slice(0, 3);
-const talks = (await getCollection('talks')).sort(byDateDesc).slice(0, 3);
+// One feed of the newest work of any kind: posts, papers and talks, newest first.
+const recent = [
+  ...(await getCollection('writing')),
+  ...(await getCollection('papers')),
+  ...(await getCollection('talks')),
+].sort(byDateDesc).slice(0, 8);
 ---
 <Base>
   <section class="hero" aria-label="Introduction">
@@ -39,30 +42,15 @@ const talks = (await getCollection('talks')).sort(byDateDesc).slice(0, 3);
       </section>
     )}
 
-    {writing.length > 0 && (
-      <section class="band">
-        <div class="label"><h2>Writing</h2></div>
-        <div class="body">
-          <ul class="cards">{writing.map((w) => <WritingCard post={w} />)}</ul>
-          <p class="more"><a href="/writing/">All writing</a></p>
-        </div>
-      </section>
-    )}
 
-    <section class="band">
-      <div class="label"><h2>Papers</h2></div>
-      <div class="body">
-        <ul class="cards">{papers.slice(0, 4).map((p) => <PaperCard paper={p} showYear />)}</ul>
-        <p class="more"><a href="/papers/">All {papers.length} papers</a></p>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="label"><h2>Talks</h2></div>
-      <div class="body">
-        <ul class="cards">{talks.map((t) => <TalkCard talk={t} showYear />)}</ul>
-        <p class="more"><a href="/talks/">All talks</a></p>
-      </div>
+    <section class="recent">
+      <h2 class="section-title">Recent Work</h2>
+      <ul class="cards">
+        {recent.map((item) =>
+          item.collection === 'writing' ? <WritingCard post={item} /> :
+          item.collection === 'papers' ? <PaperCard paper={item} showYear /> :
+          <TalkCard talk={item} showYear />)}
+      </ul>
     </section>
   </div>
 </Base>
