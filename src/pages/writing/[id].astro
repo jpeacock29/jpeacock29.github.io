@@ -10,20 +10,16 @@ const { post } = Astro.props;
 const w = post.data;
 const site = (await getEntry('site', 'site'))!.data;
 const { Content } = await render(post);
+// The publication's name links to where the post first appeared (else the newsletter).
+const source = w.url ?? site.substack;
 ---
 <Base title={w.title} description={w.subtitle} image={w.image}>
   <article class="page-col">
     <header class="item-head">
       <h1>{w.title}</h1>
       {w.subtitle && <p class="sub">{w.subtitle}</p>}
-      <p class="byline"><i>{w.publication}</i> · Post · <time datetime={w.date.toISOString()}>{fmtDate(w.date)}</time></p>
+      <p class="byline"><a href={source}><i>{w.publication}</i></a> · Post · <time datetime={w.date.toISOString()}>{fmtDate(w.date)}</time></p>
     </header>
-    <div class="prose">
-      <Content />
-      <p class="note">
-        {w.url ? <>First published in <a href={w.url}>{w.publication}</a>. </> : null}
-        <a href={`${site.substack}/subscribe`}>Subscribe to the newsletter</a> to get new posts by email.
-      </p>
-    </div>
+    <div class="prose"><Content /></div>
   </article>
 </Base>
