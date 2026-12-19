@@ -1,9 +1,11 @@
 {
   "name": "Jacob R. Peacock",
   "intro": "I'm a researcher and social scientist studying how advocates can do the most to improve the welfare of farmed animals: what changes what people eat, whether corporate campaigns deliver, and how to measure any of it.",
+  "photo": "/images/about/headshot-cutout.webp",
   "email": "me@jacobpeacock.com",
   "cv": "/files/cv/Jacob_Peacock_CV.pdf",
   "substack": "https://altaltperspective.substack.com",
+  "umami": "afc53066-83d1-491e-b21b-aa64b59c51ad",
   "links": [
     {
       "label": "LinkedIn",
@@ -44,7 +46,5 @@
       "logo": "/images/press/sentient.svg",
       "url": "https://sentientmedia.org/plant-based-meat-industry/"
     }
-  ],
-  "photo": "/images/about/headshot-cutout.webp",
-  "umami": ""
+  ]
 }
