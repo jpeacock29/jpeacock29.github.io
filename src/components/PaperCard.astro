@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Authors from './Authors.astro';
 import Thumb from './Thumb.astro';
-import { doiUrl } from '../lib/format';
+import { doiUrl, slug } from '../lib/format';
 interface Props { paper: CollectionEntry<'papers'>; showYear?: boolean }
 const { paper, showYear = false } = Astro.props;
 const p = paper.data;
@@ -10,7 +10,7 @@ const p = paper.data;
 const href = p.pdf ?? p.link ?? (p.doi ? doiUrl(p.doi) : `/papers/${paper.id}/`);
 const abstract = paper.body?.trim();
 ---
-<li class="card" data-topics={p.topics.join('|')}>
+<li class="card" data-format={slug(p.type)} data-topics={p.topics.map(slug).join(' ')}>
   <Thumb image={p.image} kind={p.type} />
   <div class="card-text">
     <h3 class="card-title"><a href={href}>{p.title}</a></h3>

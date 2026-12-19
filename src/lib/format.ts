@@ -26,3 +26,5 @@ export function embedUrl(url: string) {
   const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/);
   return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : undefined;
 }
+
+export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

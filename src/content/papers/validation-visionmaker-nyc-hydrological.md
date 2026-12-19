@@ -5,7 +5,7 @@ authors:
 - Katie Smith
 - Maya Kutz
 date: '2017-04-07'
-type: Report
+type: White paper
 topics:
 - Environmental science
 pdf: /files/papers/Peacock-2017-Validation-Visionmaker-Nyc.pdf

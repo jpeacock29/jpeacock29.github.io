@@ -2,18 +2,31 @@
 import Base from '../../layouts/Base.astro';
 import PaperCard from '../../components/PaperCard.astro';
 import { getCollection } from 'astro:content';
-import { byDateDesc, byYear } from '../../lib/format';
+import { byDateDesc, byYear, slug } from '../../lib/format';
 
 const papers = (await getCollection('papers')).sort(byDateDesc);
-const topics = [...new Set(papers.flatMap((p) => p.data.topics))].sort();
+// Most common first, so the rows read in order of how much there is.
+const ranked = (values: string[]) =>
+  [...new Set(values)].sort((a, b) => values.filter((v) => v === b).length - values.filter((v) => v === a).length || a.localeCompare(b));
+const formats = ranked(papers.map((p) => p.data.type));
+const topics = ranked(papers.flatMap((p) => p.data.topics));
+const rows = [
+  { key: 'format', label: 'Format', options: formats, initial: 'journal-article' },
+  { key: 'topic', label: 'Topic', options: topics, initial: '' },
+];
 ---
-<Base title="Papers" description="Papers, reports and preregistrations by Jacob R. Peacock.">
+<Base title="Papers" description="Papers, white papers and preregistrations by Jacob R. Peacock.">
   <section class="band first">
     <div class="label"><h1 class="page-title">Papers</h1><span data-count>{papers.length} papers</span></div>
     <div class="body">
-      <div class="filters" role="group" aria-label="Filter by topic">
-        <button type="button" aria-pressed="true" data-topic="">All</button>
-        {topics.map((t) => <button type="button" aria-pressed="false" data-topic={t}>{t}</button>)}
+      <div class="filters" id="filters">
+        {rows.map((row) => (
+          <div class="filter-row" role="group" aria-label={`Filter by ${row.label.toLowerCase()}`} data-category={row.key} data-default={row.initial}>
+            <span class="filter-label">{row.label}</span>
+            <button type="button" data-tag="" data-label="All" aria-pressed="false">All</button>
+            {row.options.map((o) => <button type="button" data-tag={slug(o)} data-label={o} aria-pressed="false">{o}</button>)}
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -23,27 +36,66 @@ const topics = [...new Set(papers.flatMap((p) => p.data.topics))].sort();
       <ul class="cards">{items.map((p) => <PaperCard paper={p} />)}</ul>
     </section>
   ))}
+  <section class="band" id="no-match" hidden>
+    <div class="label"></div>
+    <div class="body"><p>No papers match both filters. Choose <strong>All</strong> in one of the rows.</p></div>
+  </section>
 </Base>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  // Two rows of filters, one choice per row; a paper must match both.
+  // Each button shows how many papers it would leave, given the other row's choice;
+  // a topic with no papers in the chosen format is greyed out.
+  // The choice lives in the address (#format=…&topic=…), so a filtered view can be shared.
+  const rows = [...document.querySelectorAll<HTMLElement>('.filter-row')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.card')];
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-year]')];
   const count = document.querySelector('[data-count]')!;
-  buttons.forEach((b) =>
-    b.addEventListener('click', () => {
-      const topic = b.dataset.topic;
-      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      let shown = 0;
-      document.querySelectorAll<HTMLElement>('[data-year]').forEach((group) => {
-        let groupShown = 0;
-        group.querySelectorAll<HTMLElement>('.card').forEach((e) => {
-          const match = !topic || (e.dataset.topics ?? '').split('|').includes(topic);
-          e.hidden = !match;
-          if (match) groupShown++;
-        });
-        group.hidden = groupShown === 0;
-        shown += groupShown;
-      });
-      count.textContent = `${shown} ${shown === 1 ? 'paper' : 'papers'}`;
-    }),
-  );
+  const empty = document.getElementById('no-match')!;
+
+  const tagsOf = (card: HTMLElement) => ({ format: [card.dataset.format ?? ''], topic: (card.dataset.topics ?? '').split(' ').filter(Boolean) });
+  const matches = (card: HTMLElement, choice: Record<string, string>) =>
+    Object.entries(choice).every(([cat, tag]) => !tag || tagsOf(card)[cat as 'format' | 'topic'].includes(tag));
+
+  function readHash(): Record<string, string> {
+    const params = new URLSearchParams(location.hash.slice(1));
+    return Object.fromEntries(rows.map((r) => {
+      const cat = r.dataset.category!;
+      return [cat, params.has(cat) ? params.get(cat)! : r.dataset.default ?? ''];
+    }));
+  }
+
+  function render(choice: Record<string, string>) {
+    for (const row of rows) {
+      const cat = row.dataset.category!;
+      for (const b of row.querySelectorAll<HTMLButtonElement>('button')) {
+        const tag = b.dataset.tag!;
+        const n = cards.filter((c) => matches(c, { ...choice, [cat]: tag })).length;
+        b.textContent = `${b.dataset.label} (${n})`;
+        b.setAttribute('aria-pressed', String(tag === choice[cat]));
+        b.disabled = tag !== '' && n === 0;
+      }
+    }
+    let shown = 0;
+    for (const c of cards) { c.hidden = !matches(c, choice); if (!c.hidden) shown++; }
+    for (const g of groups) g.hidden = !g.querySelector('.card:not([hidden])');
+    empty.hidden = shown > 0;
+    count.textContent = `${shown} of ${cards.length} papers`;
+  }
+
+  let choice = readHash();
+  render(choice);
+
+  for (const row of rows) {
+    row.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b || b.disabled) return;
+      choice = { ...choice, [row.dataset.category!]: b.dataset.tag! };
+      // Picking a format can leave the chosen topic empty: fall back to All topics.
+      if (!cards.some((c) => matches(c, choice))) choice = { ...choice, topic: '' };
+      history.replaceState(null, '', '#' + new URLSearchParams(choice).toString());
+      render(choice);
+    });
+  }
+  addEventListener('hashchange', () => { choice = readHash(); render(choice); });
 </script>

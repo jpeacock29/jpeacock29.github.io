@@ -5,7 +5,7 @@ authors:
 - Jacob Robert Peacock
 date: '2023-02-01'
 venue: Open Science Framework
-type: Report
+type: White paper
 topics:
 - Animal advocacy
 doi: 10.31219/osf.io/z8vdu

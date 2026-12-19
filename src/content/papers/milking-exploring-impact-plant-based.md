@@ -5,7 +5,7 @@ authors:
 - Jacob R. Peacock
 date: '2021-06-29'
 venue: The Humane League Labs
-type: Report
+type: White paper
 topics:
 - Animal advocacy
 doi: 10.31219/osf.io/j89qm

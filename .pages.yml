@@ -36,7 +36,7 @@ content:
         label: Type
         type: select
         required: true
-        options: { values: [Journal article, Preprint, Report, Preregistration, Dataset, Thesis] }
+        options: { values: [Journal article, Preprint, White paper, Preregistration, Dataset, Thesis] }
       - name: topics
         label: Topics
         type: select
@@ -66,7 +66,7 @@ content:
         label: Kind
         type: select
         required: true
-        options: { values: [Talk, Panel, Podcast, Interview, Workshop] }
+        options: { values: [Talk, Panel, Podcast, Interview, Workshop, Poster] }
       - { name: speakers, label: Other speakers, type: string, list: true, description: Leave empty for a solo talk. }
       - { name: video, label: Video link, type: string, description: YouTube links play right on the page. }
       - { name: link, label: Other link, type: string, description: 'e.g. a podcast episode page' }

@@ -5,7 +5,7 @@ authors:
 - Harish Sethu
 date: '2017-11-13'
 venue: The Humane League Labs
-type: Report
+type: White paper
 topics:
 - Animal advocacy
 doi: 10.17605/osf.io/tfj9z

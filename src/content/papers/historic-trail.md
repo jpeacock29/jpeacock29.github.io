@@ -3,7 +3,7 @@ title: 𝘏𝘢𝘥𝘳𝘰𝘴𝘢𝘶𝘳𝘶𝘴 𝘧𝘰𝘶𝘭𝘬𝘪𝘪
 authors:
 - Jacob R. Peacock
 date: '2010-01-01'
-type: Report
+type: White paper
 topics:
 - Biology
 pdf: /files/papers/Hadrosaurus-foulkii-Historic-Trail.pdf

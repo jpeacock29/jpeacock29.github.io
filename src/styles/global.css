@@ -152,7 +152,11 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
 .year-group + .year-group { border-top: 1px solid var(--rule); }
 .year { font-family: var(--serif); font-size: var(--step-2); color: var(--navy); font-variant-numeric: oldstyle-nums; line-height: 1; padding-top: 0.6rem; font-weight: 400; }
 
-.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; font-family: var(--sans); font-size: var(--step--1); }
+.filters { display: grid; gap: 0.7rem; font-family: var(--sans); font-size: var(--step--1); }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.filter-label { width: 4.5rem; font-weight: 600; color: var(--muted); }
+.filters button:disabled { opacity: 0.35; cursor: default; }
+.filters button:disabled:hover { border-color: var(--rule); }
 .filters button { font: inherit; color: var(--ink); background: var(--card); cursor: pointer; border: 1px solid var(--rule); border-radius: 999px; padding: 0.35rem 0.9rem; }
 .filters button:hover { border-color: var(--navy); }
 .filters button[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }

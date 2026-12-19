@@ -4,7 +4,7 @@ authors:
 - Samara Mendez
 - Jacob R. Peacock
 date: '2023-12-13'
-type: Report
+type: White paper
 topics:
 - Animal advocacy
 doi: 10.2139/ssrn.4219976

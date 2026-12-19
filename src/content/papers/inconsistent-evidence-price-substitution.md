@@ -6,7 +6,7 @@ authors:
 - Ben Stevenson
 date: '2023-04-01'
 venue: Rethink Priorities
-type: Report
+type: White paper
 topics:
 - Animal advocacy
 link: https://rethinkpriorities.org/publications/inconsistent-evidence-for-price-substitution

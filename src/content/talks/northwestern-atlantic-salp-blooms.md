@@ -2,7 +2,7 @@
 title: Obtaining Northwestern Atlantic Salp Bloom Data Based on Newspaper Reports
 event: Rutgers University
 date: '2011-08-09'
-kind: Talk
+kind: Poster
 speakers:
 - Matt Desimone
 - Jacob R. Peacock
