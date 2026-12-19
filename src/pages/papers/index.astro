@@ -16,29 +16,22 @@ const rows = [
 ];
 ---
 <Base title="Papers" description="Papers, white papers and preregistrations by Jacob R. Peacock.">
-  <section class="band first">
-    <div class="label"><h1 class="page-title">Papers</h1><span data-count>{papers.length} papers</span></div>
-    <div class="body wide">
-      <div class="filters" id="filters">
-        {rows.map((row) => (
-          <div class="filter-row" role="group" aria-label={`Filter by ${row.label.toLowerCase()}`} data-category={row.key} data-default={row.initial}>
-            <span class="filter-label">{row.label}</span>
-            <div class="filter-chips">
-              <button type="button" data-tag="" aria-pressed="false">All <span class="n"></span></button>
-              {row.options.map((o) => <button type="button" data-tag={slug(o)} aria-pressed="false">{o} <span class="n"></span></button>)}
-            </div>
+  <div class="page-col">
+    <h1 class="visually-hidden">Papers</h1>
+    <div class="filters" id="filters">
+      {rows.map((row) => (
+        <div class="filter-row" role="group" aria-label={`Filter by ${row.label.toLowerCase()}`} data-category={row.key} data-default={row.initial}>
+          <span class="filter-label">{row.label}</span>
+          <div class="filter-chips">
+            <button type="button" data-tag="" aria-pressed="false">All <span class="n"></span></button>
+            {row.options.map((o) => <button type="button" data-tag={slug(o)} aria-pressed="false">{o} <span class="n"></span></button>)}
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
-  </section>
-  <section class="listing">
     <ul class="cards">{papers.map((p) => <PaperCard paper={p} showYear />)}</ul>
-  </section>
-  <section class="band" id="no-match" hidden>
-    <div class="label"></div>
-    <div class="body"><p>No papers match both filters. Choose <strong>All</strong> in one of the rows.</p></div>
-  </section>
+    <p class="empty-note" id="no-match" hidden>No papers match both filters. Choose <strong>All</strong> in one of the rows.</p>
+  </div>
 </Base>
 
 <script>
@@ -48,7 +41,6 @@ const rows = [
   // The choice lives in the address (#format=…&topic=…), so a filtered view can be shared.
   const rows = [...document.querySelectorAll<HTMLElement>('.filter-row')];
   const cards = [...document.querySelectorAll<HTMLElement>('.card')];
-  const count = document.querySelector('[data-count]')!;
   const empty = document.getElementById('no-match')!;
 
   const tagsOf = (card: HTMLElement) => ({ format: [card.dataset.format ?? ''], topic: (card.dataset.topics ?? '').split(' ').filter(Boolean) });
@@ -77,7 +69,6 @@ const rows = [
     let shown = 0;
     for (const c of cards) { c.hidden = !matches(c, choice); if (!c.hidden) shown++; }
     empty.hidden = shown > 0;
-    count.textContent = `${shown} of ${cards.length} papers`;
   }
 
   let choice = readHash();

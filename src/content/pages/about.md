@@ -1,6 +1,5 @@
 ---
 title: About
-photo: /images/about/headshot.jpg
 ---
 
 Jacob R. Peacock is a researcher and social scientist focused on understanding how to advocate to improve the welfare of farmed animals. His research has examined consumer acceptance of plant-based analogues to meat, milk and butter; informational interventions to reduce meat consumption, like documentaries and classroom education; methods for measuring changes in animal product consumption; and the impact of cage-free campaigns, among other topics.

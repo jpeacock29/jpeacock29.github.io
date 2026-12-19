@@ -6,10 +6,8 @@ import { byDateDesc } from '../../lib/format';
 const talks = (await getCollection('talks')).sort(byDateDesc);
 ---
 <Base title="Talks" description="Talks, panels and podcast appearances by Jacob R. Peacock.">
-  <section class="band first">
-    <div class="label"><h1 class="page-title">Talks</h1>{talks.length} talks, panels and podcasts</div>
-  </section>
-  <section class="listing">
+  <div class="page-col">
+    <h1 class="visually-hidden">Talks</h1>
     <ul class="cards">{talks.map((t) => <TalkCard talk={t} showYear />)}</ul>
-  </section>
+  </div>
 </Base>

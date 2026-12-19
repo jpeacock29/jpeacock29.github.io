@@ -7,7 +7,7 @@ const t = talk.data;
 const href = t.video ?? t.link ?? t.slides;
 ---
 <li class="card">
-  <Thumb image={t.image} video={t.video} kind={t.kind} />
+  <Thumb image={t.image} video={t.video} kind={t.kind} fit={t.kind === 'Podcast' ? 'contain' : 'cover'} />
   <div class="card-text">
     <h3 class="card-title">{href ? <a href={href}>{t.title}</a> : <a href={`/talks/${talk.id}/`}>{t.title}</a>}</h3>
     <p class="card-meta">{t.kind} · <i>{t.event}</i>{showYear && ` · ${t.date.getUTCFullYear()}`}</p>
