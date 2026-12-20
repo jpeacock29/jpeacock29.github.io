@@ -21,11 +21,13 @@ const description = summarize(talk.body) ?? `${t.kind} at ${t.event}, ${fmtDate(
       <h1>{t.title}</h1>
       {others.length > 0 && <p class="byline">With <Authors names={others} /></p>}
       <p class="byline"><i>{t.event}</i> · {t.kind} · {fmtDate(t.date)}</p>
-      <p class="actions">
-        {t.video && !embed && <a href={t.video}>Watch</a>}
-        {t.link && <a href={t.link}>{t.kind === 'Podcast' ? 'Listen' : 'Open the Recording'}</a>}
-        {t.slides && <a href={t.slides}>Slides (PDF)</a>}
-      </p>
+      {((t.video && !embed) || t.link || t.slides) && (
+        <p class="actions">
+          {t.video && !embed && <a href={t.video}>Watch</a>}
+          {t.link && <a href={t.link}>{t.kind === 'Podcast' ? 'Listen' : 'Open the Recording'}</a>}
+          {t.slides && <a href={t.slides}>Slides (PDF)</a>}
+        </p>
+      )}
     </header>
     <div class="prose">
       {embed && <div class="video"><iframe src={embed} title={`Video: ${t.title}`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>}

@@ -37,12 +37,14 @@ const abs = (u: string) => new URL(u, Astro.site).href;
       <h1>{p.title}</h1>
       <p class="byline"><Authors names={p.authors} /></p>
       <p class="byline">{p.venue && <><i>{p.venue}</i> · </>}{p.type} · {year}</p>
-      <p class="actions">
-        {p.pdf && <a href={p.pdf}>Read the PDF</a>}
-        {p.link && <a href={p.link}>Read the Full Report</a>}
-        {p.doi && <a href={doiUrl(p.doi)}>DOI {doi}</a>}
-        {p.code && <a href={p.code}>Data and Code</a>}
-      </p>
+      {(p.pdf || p.link || p.doi || p.code) && (
+        <p class="actions">
+          {p.pdf && <a href={p.pdf}>Read the PDF</a>}
+          {p.link && <a href={p.link}>Read the Full Report</a>}
+          {p.doi && <a href={doiUrl(p.doi)}>DOI {doi}</a>}
+          {p.code && <a href={p.code}>Data and Code</a>}
+        </p>
+      )}
     </header>
     <div class="prose">
       <Content />
