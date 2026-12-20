@@ -129,6 +129,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
 /* Per-logo sizes, set by eye so the five read as equally weighted. */
 .press img[src$='ap.png'] { max-height: 2.15rem; }
 .press img[src$='abc-news.svg'] { max-height: 2.05rem; }
+.press img[src$='vox.svg'] { max-height: 2.12rem; }
 .press img[src$='sentient.svg'] { max-width: 7.2rem; max-height: 1.45rem; }
 
 .recent { max-width: var(--measure); margin: 0 auto; padding: 1.5rem 0 4rem; }
@@ -260,6 +261,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
   .press img { max-width: 5.3rem; max-height: 2rem; }
   .press img[src$='ap.png'] { max-height: 1.85rem; }
   .press img[src$='abc-news.svg'] { max-height: 1.72rem; }
+  .press img[src$='vox.svg'] { max-height: 1.84rem; }
   .press img[src$='sentient.svg'] { max-width: 6rem; max-height: 1.18rem; }
 
   .page-col { padding: 1.75rem 0 3rem; }
