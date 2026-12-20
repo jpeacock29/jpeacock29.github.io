@@ -7,8 +7,10 @@ import { graph, person } from '../lib/schema';
 const about = (await getEntry('pages', 'about'))!;
 const { Content } = await render(about);
 const site = (await getEntry('site', 'site'))!.data;
+// The description comes from the bio alone: headings and the disclosures list stay out of it.
+const bio = about.body?.split(/^## Disclosures/m)[0].replace(/^#+ .*$/gm, '');
 ---
-<Base title="About" description={summarize(about.body)} type="profile" jsonLd={graph({ '@type': 'ProfilePage', mainEntity: person(site) })}>
+<Base title="About" description={summarize(bio)} type="profile" jsonLd={graph({ '@type': 'ProfilePage', mainEntity: person(site) })}>
   <article class="page-col prose bio">
     <h1 class="visually-hidden">About</h1>
     <Content />
