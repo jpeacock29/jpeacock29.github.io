@@ -22,15 +22,15 @@ async function htmlFiles(dir) {
 
 const exists = (path) => access(path).then(() => true, () => false);
 
-/** The resized copies: /_img/w900/images/about/headshot.png.webp is headshot.png, 900 pixels wide. */
+/** The resized copies: /resized/w900/images/about/headshot.png.webp is headshot.png, 900 pixels wide. */
 async function makeCopies(dist, pages) {
   const wanted = new Set();
   for (const html of pages) {
-    for (const m of html.matchAll(/\/_img\/w(\d+)(\/[^"'\s?#)]+)\.webp(?=["'\s?#),])/g)) wanted.add(`${m[1]} ${m[2]}`);
+    for (const m of html.matchAll(/\/resized\/w(\d+)(\/[^"'\s?#)]+)\.webp(?=["'\s?#),])/g)) wanted.add(`${m[1]} ${m[2]}`);
   }
   for (const item of wanted) {
     const [width, src] = item.split(' ');
-    const out = join(dist, '_img', `w${width}`, `${decodeURI(src)}.webp`);
+    const out = join(dist, 'resized', `w${width}`, `${decodeURI(src)}.webp`);
     await mkdir(dirname(out), { recursive: true });
     await sharp(join(publicDir, decodeURI(src))).resize({ width: Number(width), withoutEnlargement: true }).webp({ quality: 82 }).toFile(out);
   }

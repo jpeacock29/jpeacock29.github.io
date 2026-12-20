@@ -31,7 +31,7 @@ const publicFile = (src: string) => join(process.cwd(), 'public', decodeURI(src)
 
 /**
  * An uploaded photo, ready for the page: a WebP copy at most `width` pixels wide, whatever size was uploaded.
- * The copy is made after the build by integrations/site-images.mjs, which finds these /_img/ addresses in the pages.
+ * The copy is made after the build by integrations/site-images.mjs, which finds these /resized/ addresses in the pages.
  * A photo that is not in public/ stops the build, so a broken image never goes live.
  */
 export function photo(src: string | undefined, width: number): { src?: string; width?: number; height?: number } {
@@ -45,5 +45,5 @@ export function photo(src: string | undefined, width: number): { src?: string; w
   const w = Math.min(width, size.width);
   const h = Math.round((size.height * w) / size.width);
   if (import.meta.env.DEV) return { src, width: w, height: h }; // the dev server shows the original
-  return { src: `/_img/w${w}${src}.webp`, width: w, height: h };
+  return { src: `/resized/w${w}${src}.webp`, width: w, height: h };
 }

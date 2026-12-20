@@ -54,7 +54,7 @@ npm run sync-substack  # copy Substack posts now
 
 ## Images and the build check
 
-- Upload photos at any size. Each build makes WebP copies sized for the page (`/_img/…`), so a large
+- Upload photos at any size. Each build makes WebP copies sized for the page (`/resized/…`), so a large
   upload doesn't slow the site. SVG logos are used as they are.
 - The share card (`/images/share.jpg`, the picture shown when a link to the site is posted) is redrawn
   on every build from the home page portrait. Its name and headline are a fixed image,
