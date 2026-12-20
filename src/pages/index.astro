@@ -38,7 +38,9 @@ const BATCH = 8; // items shown at first, and added by each "Show More"
       <section class="press-section">
         <h2 class="section-title">Covered In</h2>
         <div class="press">
-          {site.press.map((p) => <a href={p.url} title={p.outlet}><img src={p.logo} alt={p.outlet} {...imgSize(p.logo)} /></a>)}
+          {site.press.map((p) => p.url
+            ? <a class="press-item" href={p.url} title={p.outlet}><img src={p.logo} alt={p.outlet} {...imgSize(p.logo)} /></a>
+            : <span class="press-item"><img src={p.logo} alt={p.outlet} {...imgSize(p.logo)} /></span>)}
         </div>
       </section>
     )}

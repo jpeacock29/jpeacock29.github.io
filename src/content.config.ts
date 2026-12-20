@@ -71,7 +71,7 @@ const site = defineCollection({
     substack: z.string(),
     umami: optional(), // Umami Cloud website ID (a UUID); empty turns visitor counts off
     links: z.array(z.object({ label: z.string(), url: z.string() })),
-    press: z.array(z.object({ outlet: z.string(), logo: z.string(), url: z.string() })),
+    press: z.array(z.object({ outlet: z.string(), logo: z.string(), url: optional() })), // no link: the logo shows without one
   }),
 });
 

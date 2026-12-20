@@ -131,4 +131,4 @@ content:
         fields:
           - { name: outlet, label: Outlet, type: string }
           - { name: logo, label: Logo, type: image, options: { media: images, path: public/images/press } }
-          - { name: url, label: Article link, type: string }
+          - { name: url, label: Article link, type: string, description: Leave empty if the article is no longer online; the logo then shows without a link. }

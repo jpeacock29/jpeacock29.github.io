@@ -123,8 +123,8 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
 .press-section { padding: 2.75rem 0 1.5rem; }
 .press-section .section-title { margin-bottom: 1.25rem; }
 .press { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem 0.5rem; }
-.press a { display: grid; place-items: center; width: 8rem; height: 2.75rem; opacity: 0.72; }
-.press a:hover { opacity: 1; }
+.press-item { display: grid; place-items: center; width: 8rem; height: 2.75rem; opacity: 0.72; }
+a.press-item:hover { opacity: 1; }
 .press img { width: auto; max-width: 6.5rem; max-height: 2.3rem; filter: grayscale(1); } /* width auto: keep each logo's shape under both limits */
 /* Per-logo sizes, set by eye so the five read as equally weighted. */
 .press img[src$='ap.png'] { max-height: 2.15rem; }
@@ -257,7 +257,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
   .press-section { padding: 2rem 0; }
   .press-section .section-title { margin-bottom: 0.9rem; }
   .press { max-width: 21rem; margin: 0 auto; }  /* five logos wrap as three over two */
-  .press a { width: 6.3rem; }
+  .press-item { width: 6.3rem; }
   .press img { max-width: 5.3rem; max-height: 2rem; }
   .press img[src$='ap.png'] { max-height: 1.85rem; }
   .press img[src$='abc-news.svg'] { max-height: 1.72rem; }

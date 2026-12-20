@@ -28,8 +28,7 @@
     },
     {
       "outlet": "ABC News",
-      "logo": "/images/press/abc-news.svg",
-      "url": "https://abcnews.go.com/Health/wireStory/eating-meat-good-earth-small-nudges-change-behavior-104944119"
+      "logo": "/images/press/abc-news.svg"
     },
     {
       "outlet": "Vox",
