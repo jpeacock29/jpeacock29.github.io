@@ -1,8 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import PaperCard from '../components/PaperCard.astro';
-import TalkCard from '../components/TalkCard.astro';
-import WritingCard from '../components/WritingCard.astro';
+import Card from '../components/Card.astro';
 import EmailLink from '../components/EmailLink.astro';
 import { getCollection, getEntry } from 'astro:content';
 import { byDateDesc } from '../lib/format';
@@ -49,9 +47,7 @@ const BATCH = 8; // items shown at first, and added by each "Show More"
       <h2 class="section-title">Recent Work</h2>
       <ul class="cards" id="feed">
         {recent.map((item, i) =>
-          item.collection === 'writing' ? <WritingCard post={item} hidden={i >= BATCH} /> :
-          item.collection === 'papers' ? <PaperCard paper={item} hidden={i >= BATCH} /> :
-          <TalkCard talk={item} hidden={i >= BATCH} />)}
+          <Card item={item} hidden={i >= BATCH} />)}
       </ul>
       {recent.length > BATCH && <p class="feed-more"><button type="button" class="button button-outline" id="show-more" data-batch={BATCH}>Show More</button></p>}
     </section>

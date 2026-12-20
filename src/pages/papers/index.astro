@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PaperCard from '../../components/PaperCard.astro';
+import Card from '../../components/Card.astro';
 import { getCollection } from 'astro:content';
 import { byDateDesc, slug } from '../../lib/format';
 
@@ -36,7 +36,7 @@ const count = (cat: string, tag: string) => papers.filter((p) => matches(p, { ..
         </div>
       ))}
     </div>
-    <ul class="cards">{papers.map((p) => <PaperCard paper={p} quick level={2} hidden={!matches(p, initial)} />)}</ul>
+    <ul class="cards">{papers.map((p) => <Card item={p} quick level={2} hidden={!matches(p, initial)} />)}</ul>
     <p class="empty-note" id="no-match" hidden>No papers match both filters. Choose <strong>All</strong> in one of the rows.</p>
   </div>
 </Base>

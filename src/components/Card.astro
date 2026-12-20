@@ -1,0 +1,49 @@
+---
+// One card for every kind of entry: a paper, a talk or a post. Each kind fills the same
+// four parts: thumbnail, linked title, an optional middle line (authors, or a post's
+// subtitle) and a grey meta line ("Venue · Format · Year").
+import type { CollectionEntry } from 'astro:content';
+import Authors from './Authors.astro';
+import Thumb from './Thumb.astro';
+import Icon from './Icon.astro';
+import { doiUrl, slug } from '../lib/format';
+
+type Item = CollectionEntry<'papers'> | CollectionEntry<'talks'> | CollectionEntry<'writing'>;
+// `quick`: on the Papers page, a small button in the top-right corner opens the paper itself:
+// a download for our own PDF, otherwise the publisher's page.
+interface Props { item: Item; hidden?: boolean; quick?: boolean; level?: 2 | 3 }
+const { item, hidden = false, quick = false, level = 3 } = Astro.props;
+const H = `h${level}`;
+const year = item.data.date.getUTCFullYear();
+const p = item.collection === 'papers' ? item.data : undefined;
+const t = item.collection === 'talks' ? item.data : undefined;
+const w = item.collection === 'writing' ? item.data : undefined;
+
+const href = w?.external && w.url ? w.url : `/${item.collection}/${item.id}/`;
+const direct = quick && p ? p.pdf ?? p.link ?? (p.doi ? doiUrl(p.doi) : undefined) : undefined;
+---
+<li
+  class:list={['card', { 'has-quick': direct }]}
+  hidden={hidden}
+  data-format={p && slug(p.type)}
+  data-topics={p && p.topics.map(slug).join(' ')}
+>
+  {p && <Thumb image={p.image} kind={p.type} fit="contain" />}
+  {t && <Thumb image={t.image} video={t.video} kind={t.kind} fit={t.kind === 'Podcast' ? 'contain' : 'cover'} />}
+  {w && <Thumb image={w.image} kind="Post" />}
+  {p && direct && (
+    p.pdf
+      ? <a class="card-quick" href={p.pdf} download title="Download the PDF" aria-label={`Download the PDF: ${p.title}`}><Icon name="download" size={18} /></a>
+      : <a class="card-quick" href={direct} title="Open the paper" aria-label={`Open the paper: ${p.title}`}><Icon name="link-out" size={18} /></a>
+  )}
+  <div class="card-text">
+    <H class="card-title"><a href={href}>{item.data.title}</a></H>
+    {p && <p class="card-meta"><Authors names={p.authors} max={6} /></p>}
+    {w?.subtitle && <p class="card-sub">{w.subtitle}</p>}
+    <p class="card-meta">
+      {p && <>{p.venue && <><i>{p.venue}</i>{' · '}</>}{p.type} · {year}</>}
+      {t && <><i>{t.event}</i> · {t.kind} · {year}</>}
+      {w && <><i>{w.publication}</i> · Post · <time datetime={w.date.toISOString()}>{year}</time></>}
+    </p>
+  </div>
+</li>
