@@ -15,6 +15,7 @@
     "astro": "^7.5.2",
     "fast-xml-parser": "^5.12.1",
     "image-size": "^2.4.0",
-    "node-html-parser": "^9.0.22"
+    "node-html-parser": "^9.0.22",
+    "sharp": "^0.35.6"
   }
 }

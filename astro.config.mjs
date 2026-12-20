@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import siteImages from './integrations/site-images.mjs';
 
 // Old Hugo addresses that people may still link to.
 const oldPaper = (from, to) => [`/publication/${from}`, `/papers/${to}/`];
@@ -7,6 +8,7 @@ const oldPaper = (from, to) => [`/publication/${from}`, `/papers/${to}/`];
 export default defineConfig({
   site: 'https://www.jacobpeacock.com',
   build: { assets: 'assets' },
+  integrations: [siteImages()], // resized photos, the share card, and a check for missing files
   redirects: Object.fromEntries([
     ['/publication', '/papers/'],
     ['/talk', '/talks/'],

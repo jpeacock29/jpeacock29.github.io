@@ -52,13 +52,23 @@ npm run build          # production build into dist/
 npm run sync-substack  # copy Substack posts now
 ```
 
+## Images and the build check
+
+- Upload photos at any size. Each build makes WebP copies sized for the page (`/_img/…`), so a large
+  upload doesn't slow the site. SVG logos are used as they are.
+- The share card (`/images/share.jpg`, the picture shown when a link to the site is posted) is redrawn
+  on every build from the home page portrait. Its name and headline are a fixed image,
+  `src/assets/share/text.png`; changing that wording means making a new one.
+- The build stops if any page links to a file on the site that doesn't exist (a deleted image or PDF),
+  so a broken link never goes live: the old version stays up and the Actions tab says what is missing.
+- This all runs in `integrations/site-images.mjs` and `photo()` in `src/lib/images.ts`.
+
 ## Search engines and Google Scholar
 
 - `/sitemap.xml` lists every page and `/robots.txt` points to it; both are made at build time.
 - Paper pages carry Google Scholar's `citation_*` tags, so Scholar can index self-hosted PDFs.
 - The home, About, paper and post pages have structured data (schema.org JSON-LD, from
-  `src/lib/schema.ts`). Every page has a description and share-card tags (the default
-  card is `public/images/share.jpg`).
+  `src/lib/schema.ts`). Every page has a description and share-card tags.
 - Posts copied from Substack name the Substack post as the original (canonical link), so
   search engines send readers there; they are left out of the sitemap.
 - `/llms.txt` is a plain-text summary of the site for AI tools.

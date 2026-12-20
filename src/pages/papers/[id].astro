@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Authors from '../../components/Authors.astro';
 import { getCollection, getEntry, render } from 'astro:content';
 import { doiUrl, knownDate, listNames, summarize } from '../../lib/format';
-import { imgSize } from '../../lib/images';
+import { photo } from '../../lib/images';
 import { article, graph, person } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -46,7 +46,7 @@ const abs = (u: string) => new URL(u, Astro.site).href;
     </header>
     <div class="prose">
       <Content />
-      {p.image && <figure class="cover"><img src={p.image} alt="" loading="lazy" {...imgSize(p.image)} /></figure>}
+      {p.image && <figure class="cover"><img alt="" loading="lazy" {...photo(p.image, 1400)} /></figure>}
     </div>
   </article>
 </Base>

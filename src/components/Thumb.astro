@@ -2,12 +2,12 @@
 // Card thumbnail: the item's image, else a YouTube still, else a plain tile naming the kind.
 // fit="contain" shows a whole figure or chart; the default crops photos to fill the box.
 import { youtubeId } from '../lib/format';
-import { imgSize } from '../lib/images';
+import { photo } from '../lib/images';
 interface Props { image?: string; video?: string; kind: string; fit?: 'contain' | 'cover' }
 const { image, video, kind, fit = 'cover' } = Astro.props;
 const yt = youtubeId(video);
 const src = image ?? (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : undefined);
 ---
 <div class={`thumb thumb-${fit}`} aria-hidden="true">
-  {src ? <img src={src} alt="" loading="lazy" {...imgSize(src)} /> : <span class="thumb-kind">{kind}</span>}
+  {src ? <img alt="" loading="lazy" {...photo(src, 480)} /> : <span class="thumb-kind">{kind}</span>}
 </div>

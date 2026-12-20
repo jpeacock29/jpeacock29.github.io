@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Authors from '../../components/Authors.astro';
 import { getCollection, render } from 'astro:content';
 import { embedUrl, fmtDate, isMe, summarize } from '../../lib/format';
-import { imgSize } from '../../lib/images';
+import { photo } from '../../lib/images';
 
 export async function getStaticPaths() {
   return (await getCollection('talks')).map((talk) => ({ params: { id: talk.id }, props: { talk } }));
@@ -30,7 +30,7 @@ const description = summarize(talk.body) ?? `${t.kind} at ${t.event}, ${fmtDate(
     <div class="prose">
       {embed && <div class="video"><iframe src={embed} title={`Video: ${t.title}`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>}
       <Content />
-      {!embed && t.image && <figure class="cover"><img src={t.image} alt="" loading="lazy" {...imgSize(t.image)} /></figure>}
+      {!embed && t.image && <figure class="cover"><img alt="" loading="lazy" {...photo(t.image, 1400)} /></figure>}
     </div>
   </article>
 </Base>
