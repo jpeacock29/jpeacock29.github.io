@@ -29,7 +29,7 @@ const BATCH = 8; // items shown at first, and added by each "Show More"
           <EmailLink email={site.email} class="button button-ghost" label="Email Me">Email Me</EmailLink>
         </div>
       </div>
-      {site.photo && <div class="hero-portrait"><img src={site.photo} alt="Jacob R. Peacock" width="900" height="1161" /></div>}
+      {site.photo && <div class="hero-portrait"><img src={site.photo} alt="Jacob R. Peacock" {...imgSize(site.photo)} /></div>}
     </div>
   </section>
 

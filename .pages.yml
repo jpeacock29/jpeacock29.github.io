@@ -112,7 +112,7 @@ content:
     fields:
       - { name: name, label: Name, type: string, required: true }
       - { name: intro, label: Home page introduction, type: text, required: true }
-      - { name: photo, label: Home page portrait, type: image, options: { media: images, path: public/images/about }, description: A cut-out photo with a transparent background works best. }
+      - { name: photo, label: Home page portrait, type: image, options: { media: images, path: public/images/about }, description: "A cut-out photo with a transparent background works best, about 900 pixels wide (bigger files slow the home page)." }
       - { name: email, label: Email, type: string, required: true }
       - { name: cv, label: CV, type: file, options: { media: files, path: public/files/cv }, description: Upload a PDF to add CV to the menu. }
       - { name: substack, label: Newsletter address, type: string, required: true }
