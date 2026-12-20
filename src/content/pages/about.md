@@ -9,7 +9,7 @@ In 2027, I'll start at [BluePerch](https://blueperch.org/) as a program officer.
 
 ## Disclosures
 
-The views presented in my work are my own, not those of any client or organization I'm affiliated with. For transparency, below I list my past formal volunteer affiliations and anyone who has paid me more than $1,000 in a year. This list covers 2025 onward and was last updated December 20, 2026.
+The views presented in my work are my own, not those of any client or organization I'm affiliated with. For transparency, below I list my past formal volunteer affiliations and every client or employer that has paid me more than $1,000 in a year. This list covers 2025 onward and was last updated December 20, 2026.
 
 - 2026 Consulting client, [Animal Charity Evaluators](https://animalcharityevaluators.org). (Approved under ACE's conflict-of-interest policy; I recused myself from related board decisions.)
 - 2026 Consulting client, an anonymous conservation organization.
