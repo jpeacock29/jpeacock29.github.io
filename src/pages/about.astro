@@ -11,7 +11,7 @@ const site = (await getEntry('site', 'site'))!.data;
 const bio = about.body?.split(/^## Disclosures/m)[0].replace(/^#+ .*$/gm, '');
 ---
 <Base title="About" description={summarize(bio)} type="profile" jsonLd={graph({ '@type': 'ProfilePage', mainEntity: person(site) })}>
-  <article class="page-col prose bio">
+  <article class="page-col prose bio about-sections">
     <h1 class="visually-hidden">About</h1>
     <Content />
   </article>

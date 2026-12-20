@@ -141,6 +141,24 @@ a.press-item:hover { opacity: 1; }
 .empty-note { padding: 1rem 0; color: var(--muted); }
 .page-note { margin: 0 0 1.5rem; text-align: center; color: var(--muted); }
 .bio { padding-bottom: 2.25rem; font-size: 1.12rem; }
+/* About: each section's heading sits in a narrow column to the left of its text, with a rule between
+   sections. The page's markdown stays plain: every heading goes in the first column and everything else
+   in the second, so a heading lands beside the first paragraph that follows it. */
+.prose.about-sections {
+  max-width: calc(var(--measure) + 11.5rem);
+  display: grid; grid-template-columns: 9rem minmax(0, 1fr); column-gap: 0;
+}
+.prose.about-sections > * { grid-column: 2; padding-left: 2.5rem; }
+.prose.about-sections > h2 {
+  grid-column: 1; padding-left: 0; margin: 0;
+  font-family: var(--sans); font-size: var(--step--1); font-weight: 600; line-height: 1.4; padding-top: 0.4rem;
+}
+.prose.about-sections > h2:not(:first-of-type), .prose.about-sections > h2:not(:first-of-type) + * {
+  margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--rule);
+}
+.prose.about-sections > h2:not(:first-of-type) { padding-top: calc(2.5rem + 0.4rem); }
+.prose.about-sections > h2:not(:first-of-type), .prose.about-sections > h2:not(:first-of-type) + * { margin-top: 1.4rem; }
+.prose.about-sections > ul { padding-left: calc(2.5rem + 1.25em); }
 .about-social { display: flex; justify-content: center; padding-bottom: 1rem; }
 
 /* Papers page filters: one row per category, chips that show how many papers each leaves. */
@@ -234,6 +252,12 @@ a.press-item:hover { opacity: 1; }
 
 /* Below 900px the name and a centred link row no longer fit side by side: stack them, both centred. */
 @media (max-width: 900px) {
+  .prose.about-sections { grid-template-columns: minmax(0, 1fr); }
+  .prose.about-sections > * { grid-column: 1; padding-left: 0; }
+  .prose.about-sections > h2 { padding-top: 0; margin-bottom: 0.6rem; }
+  .prose.about-sections > h2:not(:first-of-type) + * { margin-top: 0; padding-top: 0; border-top: 0; }
+  .prose.about-sections > h2:not(:first-of-type) { padding-top: 1.75rem; }
+  .prose.about-sections > ul { padding-left: 1.25em; }
   .header-inner { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 0.5rem; }
   .site-name { justify-self: center; }
   .site-nav { grid-column: 1; }

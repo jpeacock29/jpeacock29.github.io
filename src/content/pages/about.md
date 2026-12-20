@@ -17,6 +17,5 @@ The views presented in my work are my own, not those of any client or organizati
 - 2026 Consulting client, Diana Hall Design.
 - 2025–2026 Consulting client, [Rethink Priorities](https://rethinkpriorities.org).
 - 2025 Consulting client, [The Unjournal](https://www.unjournal.org/).
-- 2023–2024 Research scientist, [Stanford University's Humane and Sustainable Food Lab](https://www.foodlabstanford.com).
 - 2022–2025 Volunteer advisory board member, [New Roots Institute](https://www.newrootsinstitute.org/).
 - 2022–2025 Volunteer advisory committee member, [Animal & Vegan Advocacy Summit](https://www.avainternational.org/).
