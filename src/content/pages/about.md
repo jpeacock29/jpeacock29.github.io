@@ -11,11 +11,11 @@ In 2027, I'll start at [BluePerch](https://blueperch.org/) as a program officer.
 
 The views presented in my work are my own, not those of any client or organization with which I'm affiliated. For transparency, below I list my past formal volunteer affiliations and every client or employer that has paid me more than $1,000 in a year. This list covers 2025 onward and was last updated December 20, 2026.
 
-- 2026 Consulting client, [Animal Charity Evaluators](https://animalcharityevaluators.org). (Approved under ACE's conflict-of-interest policy; I recused myself from related board decisions.)
+- 2026 Consulting client, [Animal Charity Evaluators](https://animalcharityevaluators.org). (Approved under ACE's conflict of interest policy; I recused myself from related board decisions. Total amount was $1,125.)
 - 2026 Consulting client, an anonymous conservation organization.
 - 2026 Consulting client, [The Navigation Fund](https://www.navigation.org).
 - 2026 Consulting client, Diana Hall Design.
 - 2025–2026 Consulting client, [Rethink Priorities](https://rethinkpriorities.org).
 - 2025 Consulting client, [The Unjournal](https://www.unjournal.org/).
 - 2022–2025 Volunteer advisory board member, [New Roots Institute](https://www.newrootsinstitute.org/).
-- 2022–2025 Volunteer advisory committee member, [Animal & Vegan Advocacy Summit](https://www.avainternational.org/).
+- 2022–2025 Volunteer advisory committee member, [Animal &amp; Vegan Advocacy Summit](https://www.avainternational.org/).
