@@ -1,0 +1,5 @@
+# Everyone, search engines and AI crawlers included, may read the whole site.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.jacobpeacock.com/sitemap.xml

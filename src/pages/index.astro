@@ -6,6 +6,8 @@ import WritingCard from '../components/WritingCard.astro';
 import EmailLink from '../components/EmailLink.astro';
 import { getCollection, getEntry } from 'astro:content';
 import { byDateDesc } from '../lib/format';
+import { imgSize } from '../lib/images';
+import { graph, person, website } from '../lib/schema';
 
 const site = (await getEntry('site', 'site'))!.data;
 // One feed of the newest work of any kind: posts, papers and talks, newest first.
@@ -16,7 +18,7 @@ const recent = [
 ].sort(byDateDesc);
 const BATCH = 8; // items shown at first, and added by each "Show More"
 ---
-<Base>
+<Base jsonLd={graph(website(site), person(site))}>
   <section class="hero" aria-label="Introduction">
     <div class="frame hero-inner">
       <div class="hero-text">
@@ -36,7 +38,7 @@ const BATCH = 8; // items shown at first, and added by each "Show More"
       <section class="press-section">
         <h2 class="section-title">Covered In</h2>
         <div class="press">
-          {site.press.map((p) => <a href={p.url} title={p.outlet}><img src={p.logo} alt={p.outlet} /></a>)}
+          {site.press.map((p) => <a href={p.url} title={p.outlet}><img src={p.logo} alt={p.outlet} {...imgSize(p.logo)} /></a>)}
         </div>
       </section>
     )}

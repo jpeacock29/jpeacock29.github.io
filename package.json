@@ -14,6 +14,7 @@
     "@tabler/icons": "^3.60.0",
     "astro": "^7.5.2",
     "fast-xml-parser": "^5.12.1",
+    "image-size": "^2.4.0",
     "node-html-parser": "^9.0.22"
   }
 }

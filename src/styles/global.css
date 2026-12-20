@@ -125,7 +125,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
 .press { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem 0.5rem; }
 .press a { display: grid; place-items: center; width: 8rem; height: 2.75rem; opacity: 0.72; }
 .press a:hover { opacity: 1; }
-.press img { max-width: 6.5rem; max-height: 2.3rem; filter: grayscale(1); }
+.press img { width: auto; max-width: 6.5rem; max-height: 2.3rem; filter: grayscale(1); } /* width auto: keep each logo's shape under both limits */
 /* Per-logo sizes, set by eye so the five read as equally weighted. */
 .press img[src$='ap.png'] { max-height: 2.15rem; }
 .press img[src$='abc-news.svg'] { max-height: 2.05rem; }
@@ -206,10 +206,12 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
 .actions a:first-child { background: var(--navy); color: #fff; }
 .actions a:first-child:hover { background: var(--navy-deep); }
 
+.prose { overflow-wrap: break-word; } /* long links (DOIs) wrap instead of widening the page on phones */
 .prose > :first-child { margin-top: 0; }
 .prose p, .prose ul, .prose ol, .prose blockquote, .prose figure { margin: 0 0 1.1em; }
-.prose h1, .prose h2 { margin: 2.2rem 0 0.8rem; font-size: var(--step-2); }
+.prose h2 { margin: 2.2rem 0 0.8rem; font-size: var(--step-2); }
 .prose h3 { margin: 1.8rem 0 0.6rem; font-size: var(--step-1); }
+.prose h4 { margin: 1.5rem 0 0.5rem; font-size: var(--step-0); font-weight: 600; }
 .prose blockquote { margin-left: 0; padding-left: 1.25rem; border-left: 2px solid var(--rule); color: var(--muted); }
 .prose figure img, .prose > p > img { display: block; margin: 0 auto; border-radius: 6px; }
 .prose figcaption, .prose .image-caption { margin-top: 0.5rem; font-family: var(--sans); font-size: var(--step--1); color: var(--muted); }

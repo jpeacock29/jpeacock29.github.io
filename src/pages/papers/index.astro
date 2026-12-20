@@ -15,6 +15,12 @@ const rows = [
   { key: 'format', label: 'Format', options: formats, initial: 'journal-article' },
   { key: 'topic', label: 'Topic', options: topics, initial: '' },
 ];
+// Draw the default view (journal articles) on the page itself, so nothing jumps when the script runs.
+const initial = Object.fromEntries(rows.map((r) => [r.key, r.initial]));
+const tagsOf = (p: (typeof papers)[number]) => ({ format: [slug(p.data.type)], topic: p.data.topics.map(slug) });
+const matches = (p: (typeof papers)[number], choice: Record<string, string>) =>
+  Object.entries(choice).every(([cat, tag]) => !tag || tagsOf(p)[cat as 'format' | 'topic'].includes(tag));
+const count = (cat: string, tag: string) => papers.filter((p) => matches(p, { ...initial, [cat]: tag })).length;
 ---
 <Base title="Papers" description="Journal articles and reports by Jacob R. Peacock.">
   <div class="page-col">
@@ -24,13 +30,13 @@ const rows = [
         <div class="filter-row" role="group" aria-label={`Filter by ${row.label.toLowerCase()}`} data-category={row.key} data-default={row.initial}>
           <span class="filter-label">{row.label}</span>
           <div class="filter-chips">
-            <button type="button" data-tag="" aria-pressed="false">All <span class="n"></span></button>
-            {row.options.map((o) => <button type="button" data-tag={slug(o)} aria-pressed="false">{o} <span class="n"></span></button>)}
+            <button type="button" data-tag="" aria-pressed={String(row.initial === '')}>All <span class="n">{count(row.key, '')}</span></button>
+            {row.options.map((o) => <button type="button" data-tag={slug(o)} aria-pressed={String(row.initial === slug(o))} disabled={count(row.key, slug(o)) === 0}>{o} <span class="n">{count(row.key, slug(o))}</span></button>)}
           </div>
         </div>
       ))}
     </div>
-    <ul class="cards">{papers.map((p) => <PaperCard paper={p} quick />)}</ul>
+    <ul class="cards">{papers.map((p) => <PaperCard paper={p} quick level={2} hidden={!matches(p, initial)} />)}</ul>
     <p class="empty-note" id="no-match" hidden>No papers match both filters. Choose <strong>All</strong> in one of the rows.</p>
   </div>
 </Base>

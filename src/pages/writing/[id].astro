@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, getEntry, render } from 'astro:content';
-import { fmtDate } from '../../lib/format';
+import { fmtDate, summarize } from '../../lib/format';
+import { graph, person, post as postSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   return (await getCollection('writing', (p) => !p.data.external)).map((post) => ({ params: { id: post.id }, props: { post } }));
@@ -13,7 +14,8 @@ const { Content } = await render(post);
 // The publication's name links to where the post first appeared (else the newsletter).
 const source = w.url ?? site.substack;
 ---
-<Base title={w.title} description={w.subtitle} image={w.image}>
+{/* Substack has the original: the canonical link tells search engines this page is a copy. */}
+<Base title={w.title} description={w.subtitle ?? summarize(post.body)} image={w.image} canonical={w.url} type="article" jsonLd={graph(postSchema(post, site), person(site))}>
   <article class="page-col">
     <header class="item-head">
       <h1>{w.title}</h1>

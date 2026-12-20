@@ -45,3 +45,28 @@ export const titleCase = (t: string) => {
   const words = t.split(' ');
   return words.map((w, i) => tcWord(w, i === 0 || i === words.length - 1 || /[:?—–]$/.test(words[i - 1] ?? ''))).join(' ');
 };
+
+/** Plain text from Markdown or HTML, cut at a word boundary: for search snippets and share cards. */
+export function summarize(text: string | undefined, max = 160) {
+  if (!text) return undefined;
+  const plain = text
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`#>]/g, '')
+    .replace(/&[#\w]+;/g, (e) => ({ '&amp;': '&', '&#8217;': '’', '&#8220;': '“', '&#8221;': '”', '&#8212;': '—', '&nbsp;': ' ' })[e] ?? ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!plain) return undefined;
+  if (plain.length <= max) return plain;
+  return plain.slice(0, plain.lastIndexOf(' ', max - 1)).replace(/[,;:.\s]+$/, '') + '…';
+}
+
+/** "A, B and C" */
+export const listNames = (names: string[]) =>
+  names.length < 3 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+
+/** A date as precisely as it is known: dates stored as the 1st of a month usually stand for a month or year only,
+ * so for those only the year is given (Google Scholar and schema.org both accept a bare year). */
+export const knownDate = (d: Date, sep = '-') =>
+  d.getUTCDate() === 1 ? String(d.getUTCFullYear()) : d.toISOString().slice(0, 10).replaceAll('-', sep);

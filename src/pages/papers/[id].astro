@@ -1,32 +1,52 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Authors from '../../components/Authors.astro';
-import { getCollection, render } from 'astro:content';
-import { doiUrl } from '../../lib/format';
+import { getCollection, getEntry, render } from 'astro:content';
+import { doiUrl, knownDate, listNames, summarize } from '../../lib/format';
+import { imgSize } from '../../lib/images';
+import { article, graph, person } from '../../lib/schema';
 
 export async function getStaticPaths() {
   return (await getCollection('papers')).map((paper) => ({ params: { id: paper.id }, props: { paper } }));
 }
 const { paper } = Astro.props;
 const p = paper.data;
+const site = (await getEntry('site', 'site'))!.data;
 const { Content } = await render(paper);
+const year = p.date.getUTCFullYear();
+const doi = p.doi?.replace(/^https?:\/\/(dx\.)?doi\.org\//, '');
+// The abstract when there is one; otherwise who, where and when.
+const description = summarize(paper.body) ?? `${p.type} by ${listNames(p.authors)}${p.venue ? `, ${p.venue}` : ''}, ${year}.`;
+const abs = (u: string) => new URL(u, Astro.site).href;
 ---
-<Base title={p.title} image={p.image} description={paper.body?.slice(0, 200)}>
+<Base title={p.title} image={p.image} description={description} type="article" jsonLd={graph(article(paper, summarize(paper.body, 5000)), person(site))}>
+  <Fragment slot="head">
+    {/* Google Scholar reads these to index the paper: https://scholar.google.com/intl/en/scholar/inclusion.html */}
+    <meta name="citation_title" content={p.title} />
+    {p.authors.map((a) => <meta name="citation_author" content={a} />)}
+    <meta name="citation_publication_date" content={knownDate(p.date, '/')} />
+    {p.venue && (p.type === 'Journal article'
+      ? <meta name="citation_journal_title" content={p.venue} />
+      : <meta name="citation_technical_report_institution" content={p.venue} />)}
+    {doi && <meta name="citation_doi" content={doi} />}
+    {p.pdf?.startsWith('/') && <meta name="citation_pdf_url" content={abs(p.pdf)} />}
+    <meta name="citation_abstract_html_url" content={abs(`/papers/${paper.id}/`)} />
+  </Fragment>
   <article class="page-col">
     <header class="item-head">
       <h1>{p.title}</h1>
       <p class="byline"><Authors names={p.authors} /></p>
-      <p class="byline">{p.venue && <><i>{p.venue}</i> · </>}{p.type} · {p.date.getUTCFullYear()}</p>
+      <p class="byline">{p.venue && <><i>{p.venue}</i> · </>}{p.type} · {year}</p>
       <p class="actions">
         {p.pdf && <a href={p.pdf}>Read the PDF</a>}
         {p.link && <a href={p.link}>Read the Full Report</a>}
-        {p.doi && <a href={doiUrl(p.doi)}>DOI {p.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, '')}</a>}
+        {p.doi && <a href={doiUrl(p.doi)}>DOI {doi}</a>}
         {p.code && <a href={p.code}>Data and Code</a>}
       </p>
     </header>
     <div class="prose">
       <Content />
-      {p.image && <figure class="cover"><img src={p.image} alt="" loading="lazy" /></figure>}
+      {p.image && <figure class="cover"><img src={p.image} alt="" loading="lazy" {...imgSize(p.image)} /></figure>}
     </div>
   </article>
 </Base>

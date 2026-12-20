@@ -9,7 +9,7 @@ const posts = (await getCollection('writing')).sort(byDateDesc);
   <div class="page-col">
     <h1 class="visually-hidden">Writing</h1>
     {posts.length > 0
-      ? <ul class="cards">{posts.map((p) => <WritingCard post={p} />)}</ul>
+      ? <ul class="cards">{posts.map((p) => <WritingCard post={p} level={2} />)}</ul>
       : <p class="empty-note">New posts appear here the day after they go out on Substack.</p>}
   </div>
 </Base>

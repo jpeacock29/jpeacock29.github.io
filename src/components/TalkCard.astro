@@ -1,14 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Thumb from './Thumb.astro';
-interface Props { talk: CollectionEntry<'talks'>; hidden?: boolean }
-const { talk, hidden = false } = Astro.props;
+interface Props { talk: CollectionEntry<'talks'>; hidden?: boolean; level?: 2 | 3 }
+const { talk, hidden = false, level = 3 } = Astro.props;
+const H = `h${level}`;
 const t = talk.data;
 ---
 <li class="card" hidden={hidden}>
   <Thumb image={t.image} video={t.video} kind={t.kind} fit={t.kind === 'Podcast' ? 'contain' : 'cover'} />
   <div class="card-text">
-    <h3 class="card-title"><a href={`/talks/${talk.id}/`}>{t.title}</a></h3>
+    <H class="card-title"><a href={`/talks/${talk.id}/`}>{t.title}</a></H>
     <p class="card-meta"><i>{t.event}</i> · {t.kind} · {t.date.getUTCFullYear()}</p>
   </div>
 </li>

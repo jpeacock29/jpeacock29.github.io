@@ -41,6 +41,10 @@ function cleanHtml(html, postUrl) {
     const href = a.getAttribute('href');
     if (href.startsWith(`${postUrl}#`)) a.setAttribute('href', href.slice(postUrl.length));
   });
+  // The page title is the only h1, so Substack's section headings move down a level (h1 → h2 …).
+  for (let level = 5; level >= 1; level--) {
+    root.querySelectorAll(`h${level}`).forEach((h) => { h.tagName = `H${level + 1}`; });
+  }
   // Lazy-load images.
   root.querySelectorAll('img').forEach((img) => img.setAttribute('loading', 'lazy'));
   return root.toString().trim();

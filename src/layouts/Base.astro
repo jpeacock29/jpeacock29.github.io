@@ -2,8 +2,10 @@
 import '../styles/global.css';
 import { getEntry } from 'astro:content';
 
-interface Props { title?: string; description?: string; image?: string }
-const { title, description, image } = Astro.props;
+// canonical: the original's address when this page copies something published elsewhere (Substack posts).
+// jsonLd: structured data for search engines (see lib/schema.ts). The "head" slot takes extra tags.
+interface Props { title?: string; description?: string; image?: string; canonical?: string; type?: 'website' | 'article' | 'profile'; jsonLd?: object }
+const { title, description, image, canonical, type = 'website', jsonLd } = Astro.props;
 const site = (await getEntry('site', 'site'))!.data;
 const path = Astro.url.pathname;
 const isHome = path === '/';
@@ -16,6 +18,8 @@ const nav = [
   ...(site.cv ? [{ href: site.cv, label: 'CV' }] : []),
 ];
 const desc = description ?? site.intro;
+const shareImage = new URL(image ?? '/images/share.jpg', Astro.site); // a default card for pages without their own picture
+const url = new URL(path, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -24,12 +28,18 @@ const desc = description ?? site.intro;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
-    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="canonical" href={canonical ?? url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={title ?? site.name} />
     <meta property="og:description" content={desc} />
-    <meta property="og:type" content="website" />
-    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
     {site.umami && (
       <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={site.umami}></script>
     )}

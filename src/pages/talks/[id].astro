@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Authors from '../../components/Authors.astro';
 import { getCollection, render } from 'astro:content';
-import { embedUrl, fmtDate, isMe } from '../../lib/format';
+import { embedUrl, fmtDate, isMe, summarize } from '../../lib/format';
+import { imgSize } from '../../lib/images';
 
 export async function getStaticPaths() {
   return (await getCollection('talks')).map((talk) => ({ params: { id: talk.id }, props: { talk } }));
@@ -12,8 +13,9 @@ const t = talk.data;
 const { Content } = await render(talk);
 const embed = t.video ? embedUrl(t.video) : undefined;
 const others = t.speakers.filter((n) => !isMe(n));
+const description = summarize(talk.body) ?? `${t.kind} at ${t.event}, ${fmtDate(t.date)}.`;
 ---
-<Base title={t.title} image={t.image}>
+<Base title={t.title} image={t.image} description={description}>
   <article class="page-col">
     <header class="item-head">
       <h1>{t.title}</h1>
@@ -28,7 +30,7 @@ const others = t.speakers.filter((n) => !isMe(n));
     <div class="prose">
       {embed && <div class="video"><iframe src={embed} title={`Video: ${t.title}`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>}
       <Content />
-      {!embed && t.image && <figure class="cover"><img src={t.image} alt="" loading="lazy" /></figure>}
+      {!embed && t.image && <figure class="cover"><img src={t.image} alt="" loading="lazy" {...imgSize(t.image)} /></figure>}
     </div>
   </article>
 </Base>

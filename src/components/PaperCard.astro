@@ -6,8 +6,9 @@ import Icon from './Icon.astro';
 import { doiUrl, slug } from '../lib/format';
 // `quick`: on the Papers page, a small button in the top-right corner opens the paper itself:
 // a download for our own PDF, otherwise the publisher's page.
-interface Props { paper: CollectionEntry<'papers'>; hidden?: boolean; quick?: boolean }
-const { paper, hidden = false, quick = false } = Astro.props;
+interface Props { paper: CollectionEntry<'papers'>; hidden?: boolean; quick?: boolean; level?: 2 | 3 }
+const { paper, hidden = false, quick = false, level = 3 } = Astro.props;
+const H = `h${level}`;
 const p = paper.data;
 const direct = p.pdf ?? p.link ?? (p.doi ? doiUrl(p.doi) : undefined);
 ---
@@ -19,7 +20,7 @@ const direct = p.pdf ?? p.link ?? (p.doi ? doiUrl(p.doi) : undefined);
       : <a class="card-quick" href={direct} title="Open the paper" aria-label={`Open the paper: ${p.title}`}><Icon name="link-out" size={18} /></a>
   )}
   <div class="card-text">
-    <h3 class="card-title"><a href={`/papers/${paper.id}/`}>{p.title}</a></h3>
+    <H class="card-title"><a href={`/papers/${paper.id}/`}>{p.title}</a></H>
     <p class="card-meta"><Authors names={p.authors} max={6} /></p>
     <p class="card-meta">{p.venue && <><i>{p.venue}</i>{' · '}</>}{p.type} · {p.date.getUTCFullYear()}</p>
   </div>

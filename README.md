@@ -52,6 +52,17 @@ npm run build          # production build into dist/
 npm run sync-substack  # copy Substack posts now
 ```
 
+## Search engines and Google Scholar
+
+- `/sitemap.xml` lists every page and `/robots.txt` points to it; both are made at build time.
+- Paper pages carry Google Scholar's `citation_*` tags, so Scholar can index self-hosted PDFs.
+- The home, About, paper and post pages have structured data (schema.org JSON-LD, from
+  `src/lib/schema.ts`). Every page has a description and share-card tags (the default
+  card is `public/images/share.jpg`).
+- Posts copied from Substack name the Substack post as the original (canonical link), so
+  search engines send readers there; they are left out of the sitemap.
+- `/llms.txt` is a plain-text summary of the site for AI tools.
+
 Old Hugo addresses (`/publication/...`, `/talk/`, `/post/`) redirect to their new
 pages; the list is in `astro.config.mjs`.
 
@@ -71,3 +82,6 @@ from `master` until these steps are done:
    Check that the custom domain still says `www.jacobpeacock.com` and **Enforce HTTPS** is on.
 5. **Actions** tab → **Build and deploy** → **Run workflow**.
 6. In Pages CMS, switch to the `main` branch.
+7. In [Google Search Console](https://search.google.com/search-console), add the domain
+   `jacobpeacock.com` (it asks for one more DNS record to prove ownership), then submit
+   `https://www.jacobpeacock.com/sitemap.xml` under **Sitemaps**.
