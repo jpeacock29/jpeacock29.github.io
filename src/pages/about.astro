@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Social from '../components/Social.astro';
 import { getEntry, render } from 'astro:content';
 import { summarize } from '../lib/format';
 import { graph, person } from '../lib/schema';
@@ -15,5 +14,4 @@ const bio = about.body?.split(/^## Disclosures/m)[0].replace(/^#+ .*$/gm, '');
     <h1 class="visually-hidden">About</h1>
     <Content />
   </article>
-  <div class="about-social"><Social size={24} /></div>
 </Base>

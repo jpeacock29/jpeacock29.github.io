@@ -14,7 +14,7 @@ const recent = [
   ...(await getCollection('papers')),
   ...(await getCollection('talks')),
 ].sort(byDateDesc);
-const BATCH = 8; // items shown at first, and added by each "Show More"
+const BATCH = 5; // items shown at first, and added by each "Show More"
 ---
 <Base jsonLd={graph(website(site), person(site))}>
   <section class="hero" aria-label="Introduction">

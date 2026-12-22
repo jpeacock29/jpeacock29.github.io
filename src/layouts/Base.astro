@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { getEntry } from 'astro:content';
+import Social from '../components/Social.astro';
 
 // canonical: the original's address when this page copies something published elsewhere (Substack posts).
 // jsonLd: structured data for search engines (see lib/schema.ts). The "head" slot takes extra tags.
@@ -61,7 +62,7 @@ const url = new URL(path, Astro.site);
     </main>
     <footer class="site-footer">
       <div class="frame footer-inner">
-        <span>© {new Date().getFullYear()} {site.name}</span>
+        <Social />
       </div>
     </footer>
   </body>
