@@ -20,7 +20,13 @@ const OUT = new URL('../src/content/writing/', import.meta.url);
 const source = process.argv[2];
 const xml = source
   ? await readFile(source, 'utf8')
-  : await fetch(FEED, { headers: { 'user-agent': 'jacobpeacock.com site sync' } }).then((r) => {
+  : await fetch(FEED, {
+      headers: {
+        // The usual form for automated readers; Substack refused the bare 'jacobpeacock.com site sync'.
+        'user-agent': 'Mozilla/5.0 (compatible; jacobpeacock.com-sync/1.0; +https://www.jacobpeacock.com/)',
+        accept: 'application/rss+xml, application/xml;q=0.9, */*;q=0.8',
+      },
+    }).then((r) => {
       if (!r.ok) throw new Error(`Feed request failed: ${r.status} ${r.statusText}`);
       return r.text();
     });

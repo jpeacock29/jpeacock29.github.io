@@ -22,6 +22,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      substack: ${{ steps.substack.outcome }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,6 +33,7 @@ jobs:
       - run: npm ci
 
       - name: Copy new Substack posts
+        id: substack
         run: npm run sync-substack
         continue-on-error: true # if Substack is down, publish the site anyway
 
@@ -62,3 +65,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # The site still goes live when the Substack copy fails, but the run then ends in red,
+  # so GitHub emails a failure notice instead of showing a green check.
+  substack-check:
+    needs: [build, deploy]
+    if: needs.build.outputs.substack == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error title=Substack posts not copied::The site was published, but new Substack posts could not be copied. See the 'Copy new Substack posts' step in the build job."
+          exit 1
