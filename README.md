@@ -13,8 +13,8 @@ Built with [Astro](https://astro.build), hosted on GitHub Pages, edited through
 Saving commits the change to GitHub, and the live site updates a minute or two later.
 PDFs and images are uploaded from the same screens.
 
-**Writing from Substack** is copied in automatically every morning from
-<https://altaltperspective.substack.com>, full text included, by a daily job on Jacob's Mac
+**Writing from Substack** is copied in automatically, usually within an hour or two of a post
+going out on <https://altaltperspective.substack.com>, full text included, by jobs on Jacob's Mac
 (see "Substack copy" below). To change a copied post
 on this site without Substack overwriting it, untick **Keep in sync with Substack**
 on that post. To list a piece published somewhere else, add a Writing entry, fill in
@@ -22,21 +22,27 @@ on that post. To list a piece published somewhere else, add a Writing entry, fil
 
 ## Substack copy
 
-Substack refuses its feed to GitHub's servers (403 Forbidden), so the copy runs on Jacob's Mac:
-a launch agent runs `scripts/mac-substack-sync.sh` every day at 9:17 a.m. (on waking, if the
-Mac was asleep). It copies new posts, commits only `src/content/writing/`, and pushes, which
-triggers a deploy. It stands aside when `main` has unpushed commits or the writing folder has
-uncommitted edits. Log: `~/Library/Logs/substack-sync.log`.
+Substack refuses its feed to GitHub's servers (403 Forbidden), so posts reach the site from
+Jacob's Mac, in two steps that each run every hour:
 
-Install or reinstall the launch agent:
+1. `substack-sync`, a separate script in `~/.local/bin` (documented in the Claude-IT wiki),
+   archives each post from Substack into its own folder under
+   `~/MEGA/Personal/Active/Projects/Alternative-Perspective/Published/`. That folder is the
+   primary copy; supporting files for each post live alongside it.
+2. `scripts/mac-publish-posts.sh` copies those posts into `src/content/writing/` with
+   `scripts/import-posts.mjs`, commits only that folder, and pushes, which triggers a deploy.
+   It stands aside when `main` has unpushed commits or the writing folder has uncommitted
+   edits. Log: `~/Library/Logs/site-posts.log`.
+
+Install or reinstall step 2's launch agent:
 
 ```sh
-cp scripts/com.jacobpeacock.substack-sync.plist ~/Library/LaunchAgents/
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jacobpeacock.substack-sync.plist
+cp scripts/com.jacobpeacock.site-posts.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jacobpeacock.site-posts.plist
 ```
 
-Run it now: `launchctl kickstart gui/$(id -u)/com.jacobpeacock.substack-sync`.
-Remove it: `launchctl bootout gui/$(id -u)/com.jacobpeacock.substack-sync`, then delete the plist.
+Run it now: `launchctl kickstart gui/$(id -u)/com.jacobpeacock.site-posts`.
+Remove it: `launchctl bootout gui/$(id -u)/com.jacobpeacock.site-posts`, then delete the plist.
 
 ## Visitor counts
 
@@ -61,7 +67,7 @@ Sign up for the free Hobby plan at <https://cloud.umami.is>, add a website with 
 | Page templates and styles | `src/pages/`, `src/components/`, `src/layouts/`, `src/styles/global.css` |
 | Dashboard setup | `.pages.yml` |
 | Build and deploy | `.github/workflows/deploy.yml` |
-| Daily Substack copy | `scripts/sync-substack.mjs`, `scripts/mac-substack-sync.sh`, `scripts/com.jacobpeacock.substack-sync.plist` |
+| Copying Substack posts in | `scripts/import-posts.mjs`, `scripts/mac-publish-posts.sh`, `scripts/com.jacobpeacock.site-posts.plist` |
 
 The fields each section accepts are defined in `src/content.config.ts`; the build
 fails with a clear message if an entry is missing something required.
@@ -74,7 +80,7 @@ Requires Node 22.
 npm install
 npm run dev            # local preview at http://localhost:4321
 npm run build          # production build into dist/
-npm run sync-substack  # copy Substack posts now
+npm run import-posts   # copy posts in from the Alternative Perspective folder now
 ```
 
 ## Images and the build check

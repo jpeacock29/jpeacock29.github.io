@@ -39,7 +39,7 @@ const talks = defineCollection({
   }),
 });
 
-// Posts from Substack are written here by scripts/sync-substack.mjs.
+// Posts from Substack are written here by scripts/import-posts.mjs.
 // Pieces published elsewhere are added by hand with an `external` link.
 const writing = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/writing' }),
