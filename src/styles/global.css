@@ -282,7 +282,8 @@ a.press-item:hover { opacity: 1; }
   /* 400–760px: the home page script makes the intro wrap around the portrait's outline (see index.astro). */
   .hero.wrap .hero-inner { grid-template-columns: minmax(0, 1fr); position: relative; }
   .hero.wrap .hero-text { max-width: none; padding-bottom: 0; }
-  .hero.wrap .hero-text p { max-width: 29em; text-wrap: pretty; }
+  /* A fixed measure: as the screen widens past it, the head moves out from under the top lines. */
+  .hero.wrap .hero-text p { max-width: 30rem; text-wrap: pretty; }
   /* Inline buttons wrap around the outline too; a flex row would keep clear of the whole box. */
   .hero.wrap .hero-actions { display: block; margin-bottom: 0.875rem; }
   .hero.wrap .hero-actions .button { margin: 0 0.45rem 0.45rem 0; }
