@@ -1,5 +1,5 @@
 ---
-title: "Was I too optimistic about plant-based meat?"
+title: "Was I Too Optimistic About Plant-Based Meat?"
 subtitle: "Part I of Do Beans Beat Alt Meat?"
 date: 2026-11-16
 publication: "Alternative Perspective"
