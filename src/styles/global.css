@@ -87,7 +87,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; text-wrap: balance; 
 
 /* ---------- Buttons and icon links ---------- */
 
-.button { display: inline-block; padding: 0.6rem 1.05rem; border-radius: 999px; font-weight: 600; line-height: 1.2; text-decoration: none; }
+.button { display: inline-block; white-space: nowrap; padding: 0.6rem 1.05rem; border-radius: 999px; font-weight: 600; line-height: 1.2; text-decoration: none; }
 .button-light { background: #fff; color: var(--navy-deep); }
 .button-light:hover { background: var(--sky); }
 .button-ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55); }
@@ -271,28 +271,36 @@ a.press-item:hover { opacity: 1; }
 
   /* Keep the hero's two columns on phones: intro on the left, portrait tucked in at the bottom right. */
   .hero::before { background: linear-gradient(150deg, var(--dusk-1) 0%, var(--dusk-2) 45%, var(--dusk-4) 100%); }
-  .hero { --portrait-w: 11rem; }
-  /* Smaller phones get a narrower portrait so the intro isn't squeezed. */
-  @media (max-width: 370px) { .hero { --portrait-w: 10rem; } }
-  @media (max-width: 340px) { .hero { --portrait-w: 8.75rem; } }
+  /* The portrait is 11rem wide up to 480px, then grows steadily to 17.5rem at 760px, about its desktop size there. */
+  .hero { --portrait-w: clamp(11rem, 11rem + (100vw - 480px) * 0.37, 17.5rem); }
   .hero-inner { grid-template-columns: minmax(0, 1fr) var(--portrait-w); gap: 0.75rem; padding-right: 0.75rem; }
-  .hero-text { padding: 1.5rem 0 0.875rem; }
-  .hero-text p { margin-top: 0.7rem; font-size: 1.05rem; line-height: 1.35; }
-  .hero-actions { gap: 0.45rem; margin: 1.1rem 0 0.45rem; font-size: 0.88rem; }
+  /* Likewise the intro's size and the space above it: phone values up to 480px, growing to the desktop values at 760px. */
+  .hero-text { padding: clamp(1.5rem, 1.5rem + (100vw - 480px) * 0.143, 4rem) 0 0.875rem; }
+  .hero-text p { margin-top: 0.7rem; font-size: clamp(1.05rem, 1.05rem + (100vw - 480px) * 0.02, 1.4rem); line-height: 1.35; }
+  .hero-actions { gap: 0.45rem; margin: 1.1rem 0 0.45rem; font-size: clamp(0.88rem, 0.88rem + (100vw - 480px) * 0.004, 0.95rem); }
   .hero-portrait { max-width: none; margin: 1.5rem 0 0; }
-  /* With the home page script: the intro wraps around the portrait's outline (see index.astro). */
+  /* 400–760px: the home page script makes the intro wrap around the portrait's outline (see index.astro). */
   .hero.wrap .hero-inner { grid-template-columns: minmax(0, 1fr); position: relative; }
   .hero.wrap .hero-text { max-width: none; padding-bottom: 0; }
+  .hero.wrap .hero-text p { max-width: 29em; text-wrap: pretty; }
   /* Inline buttons wrap around the outline too; a flex row would keep clear of the whole box. */
   .hero.wrap .hero-actions { display: block; margin-bottom: 0.875rem; }
   .hero.wrap .hero-actions .button { margin: 0 0.45rem 0.45rem 0; }
   .hero.wrap .hero-portrait { position: absolute; right: 0.75rem; bottom: 0; width: var(--portrait-w); margin: 0; }
   .hero.wrap .hero-spacer { display: block; float: right; width: 0; height: var(--hero-spacer, 0px); }
   .hero.wrap .hero-shape {
-    display: block; float: right; clear: right; width: var(--portrait-w); aspect-ratio: var(--portrait-ratio);
-    shape-outside: var(--portrait-shape, none); shape-margin: 0.7rem;
+    display: block; float: right; clear: right; width: var(--portrait-w);
+    shape-outside: var(--portrait-shape, none); shape-margin: 1.75rem;
   }
   .button { padding: 0.5rem 0.85rem; }
+  /* Phones under 400px: the intro runs full width above; the buttons and the portrait share a row below. */
+  @media (max-width: 399px) {
+    .hero-inner { grid-template-columns: minmax(0, 1fr) var(--portrait-w); grid-template-areas: 'text text' 'actions portrait'; row-gap: 0; }
+    .hero-text { display: contents; }
+    .hero-text p { grid-area: text; margin: 2.2rem 0 0; }
+    .hero-actions { grid-area: actions; flex-direction: column; align-items: flex-start; align-self: center; margin: 0; }
+    .hero-portrait { grid-area: portrait; margin: 1.1rem 0 0; }
+  }
 
   .press-section { padding: 2rem 0; }
   .press-section .section-title { margin-bottom: 0.9rem; }

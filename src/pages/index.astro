@@ -22,7 +22,7 @@ const BATCH = 5; // items shown at first, and added by each "Show More"
       <div class="hero-text">
         {site.photo && <><div class="hero-spacer" aria-hidden="true"></div><div class="hero-shape" aria-hidden="true"></div></>}
         <h1 class="visually-hidden">{site.name}</h1>
-        <p>{site.intro}</p>
+        <p>{site.intro.trim().replace(/\s+(\S+)$/, '\u00a0$1')}</p>{/* no one-word last line */}
         <div class="hero-actions">
           <a class="button button-light" href={`${site.substack}/subscribe`}>Subscribe</a>
           <EmailLink email={site.email} class="button button-ghost" label="Email Me">Email Me</EmailLink>
@@ -33,41 +33,55 @@ const BATCH = 5; // items shown at first, and added by each "Show More"
   </section>
 
   <script>
-    // On phones, let the intro wrap around the outline of the portrait (CSS shape-outside), so the
-    // lines beside the head can run closer to it. The portrait sits at the bottom right; an invisible
+    // On screens 400–760px wide, let the intro wrap around the outline of the portrait (CSS shape-outside),
+    // so it can run wider, above and close beside the head. The paragraph's own maximum width keeps
+    // lines a comfortable length on the wider screens, where the text then stays clear of the head. The portrait sits at the bottom right; an invisible
     // float with the portrait's shape is pushed down by a spacer until it lines up with it.
-    // Without this script the hero keeps its two plain columns.
+    // Narrower phones stack instead (see global.css); without this script the hero keeps two plain columns.
     const hero = document.querySelector<HTMLElement>('.hero');
     const img = hero?.querySelector<HTMLImageElement>('.hero-portrait img');
     if (hero && img && CSS.supports('shape-outside', 'circle()')) {
       const text = hero.querySelector<HTMLElement>('.hero-text')!;
       const shape = hero.querySelector<HTMLElement>('.hero-shape')!;
       const actions = hero.querySelector<HTMLElement>('.hero-actions')!;
-      const phone = matchMedia('(max-width: 760px)');
-      // The portrait's outline as a polygon (its left edge, row by row, from the image's transparency).
-      // Percentages keep it true at any size; browsers size url() shapes inconsistently.
-      let outline: Promise<string> | undefined;
-      const shapeOf = (image: HTMLImageElement) => outline ??= (async () => {
+      const phone = matchMedia('(min-width: 400px) and (max-width: 760px)');
+      // The portrait's outline: its left edge, row by row, from the image's transparency, as fractions
+      // of the image's width and height; below the head it never moves back in.
+      let outline: Promise<[number, number][]> | undefined;
+      const outlineOf = (image: HTMLImageElement) => outline ??= (async () => {
         const w = 120, h = Math.round(w * image.naturalHeight / image.naturalWidth);
         const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
         const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
         ctx.drawImage(image, 0, 0, w, h);
         const alpha = ctx.getImageData(0, 0, w, h).data;
-        const points: string[] = [];
+        const points: [number, number][] = [];
+        let widest = w;
         for (let y = 0; y < h; y += 2) {
           let x = 0;
           while (x < w && alpha[(y * w + x) * 4 + 3] < 100) x++;
-          if (x < w) points.push(`${(x / w * 100).toFixed(1)}% ${(y / h * 100).toFixed(1)}%`);
+          if (x === w) continue;
+          // Only ever widen going down, so text never tucks into the dip at the neck.
+          widest = Math.min(widest, x);
+          points.push([widest / w, y / h]);
         }
-        if (!points.length) return 'none';
-        const top = points[0].split(' ')[1];
-        return `polygon(100% ${top}, ${points.join(', ')}, 100% 100%)`;
+        return points;
       })();
+      // The wrap shape: the outline, plus a band above the head whose edge slopes from the hair up to the
+      // top right corner, so the lines just above the head shorten gradually instead of all at once.
+      const shapeFor = (points: [number, number][], width: number, height: number, band: number) => {
+        if (!points.length) return 'none';
+        const pct = (v: number) => `${(v * 100).toFixed(2)}%`;
+        const y = (fraction: number) => pct((band + fraction * height) / (band + height));
+        return `polygon(100% 0%, ${points.map(([px, py]) => `${pct(px)} ${y(py)}`).join(', ')}, 100% 100%)`;
+      };
       const fit = async () => {
-        if (!phone.matches || !img.naturalWidth) { hero.classList.remove('wrap'); return; }
-        hero.style.setProperty('--portrait-shape', await shapeOf(img));
-        hero.style.setProperty('--portrait-ratio', `${img.naturalWidth} / ${img.naturalHeight}`);
+        if (!phone.matches || !img.naturalWidth) { hero.classList.remove('wrap'); shape.style.height = ''; return; }
+        const points = await outlineOf(img);
         hero.classList.add('wrap');
+        const width = shape.offsetWidth, height = width * img.naturalHeight / img.naturalWidth;
+        const band = 1.5 * parseFloat(getComputedStyle(text.querySelector('p')!).lineHeight);
+        shape.style.height = `${band + height}px`;
+        hero.style.setProperty('--portrait-shape', shapeFor(points, width, height, band));
         // The lowest the outline can sit is level with the bottom of the text; find the highest spacer
         // at which the text (re-wrapped each time) still ends above the portrait's foot.
         const fits = (spacer: number) => {
