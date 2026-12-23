@@ -13,8 +13,7 @@ Built with [Astro](https://astro.build), hosted on GitHub Pages, edited through
 Saving commits the change to GitHub, and the live site updates a minute or two later.
 PDFs and images are uploaded from the same screens.
 
-**Writing from Substack** is copied in automatically, usually within an hour or two of a post
-going out on <https://altaltperspective.substack.com>, full text included, by jobs on Jacob's Mac
+**Writing from Substack** is copied in automatically each morning after a post goes out on <https://altaltperspective.substack.com>, full text included, by jobs on Jacob's Mac
 (see "Substack copy" below). To change a copied post
 on this site without Substack overwriting it, untick **Keep in sync with Substack**
 on that post. To list a piece published somewhere else, add a Writing entry, fill in
@@ -23,13 +22,13 @@ on that post. To list a piece published somewhere else, add a Writing entry, fil
 ## Substack copy
 
 Substack refuses its feed to GitHub's servers (403 Forbidden), so posts reach the site from
-Jacob's Mac, in two steps that each run every hour:
+Jacob's Mac, in two steps:
 
 1. `substack-sync`, a separate script in `~/.local/bin` (documented in the Claude-IT wiki),
-   archives each post from Substack into its own folder under
+   runs daily at 9:17 a.m. and archives each post from Substack into its own folder under
    `~/MEGA/Personal/Active/Projects/Alternative-Perspective/Published/`. That folder is the
    primary copy; supporting files for each post live alongside it.
-2. `scripts/mac-publish-posts.sh` copies those posts into `src/content/writing/` with
+2. Every hour, `scripts/mac-publish-posts.sh` copies those posts into `src/content/writing/` with
    `scripts/import-posts.mjs`, commits only that folder, and pushes, which triggers a deploy.
    It stands aside when `main` has unpushed commits or the writing folder has uncommitted
    edits. Log: `~/Library/Logs/site-posts.log`.

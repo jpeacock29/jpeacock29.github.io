@@ -20,6 +20,7 @@ const BATCH = 5; // items shown at first, and added by each "Show More"
   <section class="hero" aria-label="Introduction">
     <div class="frame hero-inner">
       <div class="hero-text">
+        {site.photo && <><div class="hero-spacer" aria-hidden="true"></div><div class="hero-shape" aria-hidden="true"></div></>}
         <h1 class="visually-hidden">{site.name}</h1>
         <p>{site.intro}</p>
         <div class="hero-actions">
@@ -30,6 +31,65 @@ const BATCH = 5; // items shown at first, and added by each "Show More"
       {site.photo && <div class="hero-portrait"><img alt="Jacob R. Peacock" {...photo(site.photo, 900)} /></div>}
     </div>
   </section>
+
+  <script>
+    // On phones, let the intro wrap around the outline of the portrait (CSS shape-outside), so the
+    // lines beside the head can run closer to it. The portrait sits at the bottom right; an invisible
+    // float with the portrait's shape is pushed down by a spacer until it lines up with it.
+    // Without this script the hero keeps its two plain columns.
+    const hero = document.querySelector<HTMLElement>('.hero');
+    const img = hero?.querySelector<HTMLImageElement>('.hero-portrait img');
+    if (hero && img && CSS.supports('shape-outside', 'circle()')) {
+      const text = hero.querySelector<HTMLElement>('.hero-text')!;
+      const shape = hero.querySelector<HTMLElement>('.hero-shape')!;
+      const actions = hero.querySelector<HTMLElement>('.hero-actions')!;
+      const phone = matchMedia('(max-width: 760px)');
+      // The portrait's outline as a polygon (its left edge, row by row, from the image's transparency).
+      // Percentages keep it true at any size; browsers size url() shapes inconsistently.
+      let outline: Promise<string> | undefined;
+      const shapeOf = (image: HTMLImageElement) => outline ??= (async () => {
+        const w = 120, h = Math.round(w * image.naturalHeight / image.naturalWidth);
+        const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
+        const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+        ctx.drawImage(image, 0, 0, w, h);
+        const alpha = ctx.getImageData(0, 0, w, h).data;
+        const points: string[] = [];
+        for (let y = 0; y < h; y += 2) {
+          let x = 0;
+          while (x < w && alpha[(y * w + x) * 4 + 3] < 100) x++;
+          if (x < w) points.push(`${(x / w * 100).toFixed(1)}% ${(y / h * 100).toFixed(1)}%`);
+        }
+        if (!points.length) return 'none';
+        const top = points[0].split(' ')[1];
+        return `polygon(100% ${top}, ${points.join(', ')}, 100% 100%)`;
+      })();
+      const fit = async () => {
+        if (!phone.matches || !img.naturalWidth) { hero.classList.remove('wrap'); return; }
+        hero.style.setProperty('--portrait-shape', await shapeOf(img));
+        hero.style.setProperty('--portrait-ratio', `${img.naturalWidth} / ${img.naturalHeight}`);
+        hero.classList.add('wrap');
+        // The lowest the outline can sit is level with the bottom of the text; find the highest spacer
+        // at which the text (re-wrapped each time) still ends above the portrait's foot.
+        const fits = (spacer: number) => {
+          hero.style.setProperty('--hero-spacer', `${spacer}px`);
+          const top = text.getBoundingClientRect().top + parseFloat(getComputedStyle(text).paddingTop);
+          const end = actions.getBoundingClientRect().bottom + parseFloat(getComputedStyle(actions).marginBottom) - top;
+          return end <= spacer + shape.offsetHeight + 1;
+        };
+        let low = 0, high = text.offsetHeight;
+        if (!fits(low)) {
+          while (high - low > 2) { const mid = (low + high) / 2; if (fits(mid)) high = mid; else low = mid; }
+          fits(high);
+        }
+      };
+      let queued = 0;
+      const refit = () => { cancelAnimationFrame(queued); queued = requestAnimationFrame(fit); };
+      const start = () => img.decode().catch(() => {}).then(() => { fit(); setTimeout(refit, 150); });
+      img.complete ? start() : img.addEventListener('load', start, { once: true });
+      document.fonts?.ready.then(refit);
+      addEventListener('resize', refit);
+    }
+  </script>
 
   <div class="frame">
     {site.press.length > 0 && (

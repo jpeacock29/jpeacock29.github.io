@@ -13,6 +13,6 @@ const newsletter = posts.find((p) => !p.data.external)?.data.publication ?? 'Alt
     <p class="page-note">Originally published on my Substack, <a href={site.substack}><i>{newsletter}</i></a>.</p>
     {posts.length > 0
       ? <ul class="cards">{posts.map((p) => <Card item={p} level={2} />)}</ul>
-      : <p class="empty-note">New posts appear here soon after they go out on Substack.</p>}
+      : <p class="empty-note">New posts appear here the morning after they go out on Substack.</p>}
   </div>
 </Base>
