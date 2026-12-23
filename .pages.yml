@@ -93,7 +93,7 @@ content:
       - { name: url, label: Original link, type: string }
       - { name: external, label: Link out instead of copying the text here, type: boolean, default: false }
       - { name: image, label: Image link, type: string }
-      - { name: sync, label: Keep in sync with Substack, type: boolean, default: false, description: Untick to keep your own edits; the hourly copy will then leave this post alone. }
+      - { name: sync, label: Keep in sync with Substack, type: boolean, default: false, description: Untick to keep your own edits; the daily copy will then leave this post alone. }
       - { name: body, label: Text, type: rich-text }
 
   - name: about

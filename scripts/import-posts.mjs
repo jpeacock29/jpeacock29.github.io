@@ -3,7 +3,7 @@
 // The posts themselves are archived from Substack by `substack-sync`, a separate script on
 // Jacob's Mac, which saves each one as Published/<post folder>/<post-address>.md (see the
 // Claude-IT wiki, substack-sync.md). This copies those files in, tidied for the site.
-// scripts/mac-publish-posts.sh runs it every hour and pushes the result. By hand:
+// scripts/mac-publish-posts.sh runs it daily, right after substack-sync, and pushes the result. By hand:
 //   npm run import-posts                       # from the usual folder
 //   npm run import-posts -- path/to/Published  # from another folder
 //

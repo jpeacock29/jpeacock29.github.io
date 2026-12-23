@@ -22,26 +22,18 @@ on that post. To list a piece published somewhere else, add a Writing entry, fil
 ## Substack copy
 
 Substack refuses its feed to GitHub's servers (403 Forbidden), so posts reach the site from
-Jacob's Mac, in two steps:
+Jacob's Mac. One launch agent runs two scripts, daily at 9:17 a.m. (on waking, if the Mac was
+asleep), logging to `~/Library/Logs/substack-sync.log`:
 
-1. `substack-sync`, a separate script in `~/.local/bin` (documented in the Claude-IT wiki),
-   runs daily at 9:17 a.m. and archives each post from Substack into its own folder under
+1. `substack-sync`, a separate script in `~/.local/bin` (documented in the Claude-IT wiki,
+   along with the launch agent), archives each post from Substack into its own folder under
    `~/MEGA/Personal/Active/Projects/Alternative-Perspective/Published/`. That folder is the
    primary copy; supporting files for each post live alongside it.
-2. Every hour, `scripts/mac-publish-posts.sh` copies those posts into `src/content/writing/` with
+2. `scripts/mac-publish-posts.sh` copies those posts into `src/content/writing/` with
    `scripts/import-posts.mjs`, commits only that folder, and pushes, which triggers a deploy.
-   It stands aside when `main` has unpushed commits or the writing folder has uncommitted
-   edits. Log: `~/Library/Logs/site-posts.log`.
+   It stands aside when `main` has unpushed commits or the writing folder has uncommitted edits.
 
-Install or reinstall step 2's launch agent:
-
-```sh
-cp scripts/com.jacobpeacock.site-posts.plist ~/Library/LaunchAgents/
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jacobpeacock.site-posts.plist
-```
-
-Run it now: `launchctl kickstart gui/$(id -u)/com.jacobpeacock.site-posts`.
-Remove it: `launchctl bootout gui/$(id -u)/com.jacobpeacock.site-posts`, then delete the plist.
+The site keeps its own copy because GitHub builds the site only from what's in this repository.
 
 ## Visitor counts
 
@@ -66,7 +58,7 @@ Sign up for the free Hobby plan at <https://cloud.umami.is>, add a website with 
 | Page templates and styles | `src/pages/`, `src/components/`, `src/layouts/`, `src/styles/global.css` |
 | Dashboard setup | `.pages.yml` |
 | Build and deploy | `.github/workflows/deploy.yml` |
-| Copying Substack posts in | `scripts/import-posts.mjs`, `scripts/mac-publish-posts.sh`, `scripts/com.jacobpeacock.site-posts.plist` |
+| Copying Substack posts in | `scripts/import-posts.mjs`, `scripts/mac-publish-posts.sh` |
 
 The fields each section accepts are defined in `src/content.config.ts`; the build
 fails with a clear message if an entry is missing something required.

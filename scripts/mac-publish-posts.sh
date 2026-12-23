@@ -2,11 +2,9 @@
 # Copies new Substack posts into this site and pushes them, from Jacob's Mac.
 #
 # The posts come from the Alternative Perspective project folder, where `substack-sync` (a
-# separate script; see the Claude-IT wiki) archives them from Substack. Substack refuses its
-# feed to GitHub's servers, so this runs on the Mac, every hour, from the launch agent in
-# scripts/com.jacobpeacock.site-posts.plist. It only ever commits src/content/writing/, and
-# stands aside (logging why) when the repository is in a state it shouldn't touch.
-# Log: ~/Library/Logs/site-posts.log
+# separate script; see the Claude-IT wiki) archives them from Substack. The daily launch agent
+# that runs substack-sync runs this right after it. It only ever commits src/content/writing/,
+# and stands aside (logging why) when the repository is in a state it shouldn't touch.
 set -eu
 export PATH=/opt/homebrew/bin:/usr/bin:/bin
 cd "${0:A:h}/.."
