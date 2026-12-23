@@ -1,6 +1,7 @@
 // Copies posts from the Substack newsletter into src/content/writing/ as Markdown files.
 //
-// Runs daily in GitHub Actions (see .github/workflows/deploy.yml) and can be run by hand:
+// Runs daily on Jacob's Mac (scripts/mac-substack-sync.sh, which also pushes the result;
+// Substack refuses its feed to GitHub's servers) and can be run by hand:
 //   npm run sync-substack                     # read the live feed
 //   npm run sync-substack -- path/to/feed.xml # read a saved copy of the feed
 //
@@ -22,7 +23,7 @@ const xml = source
   ? await readFile(source, 'utf8')
   : await fetch(FEED, {
       headers: {
-        // The usual form for automated readers; Substack refused the bare 'jacobpeacock.com site sync'.
+        // The usual form for automated readers.
         'user-agent': 'Mozilla/5.0 (compatible; jacobpeacock.com-sync/1.0; +https://www.jacobpeacock.com/)',
         accept: 'application/rss+xml, application/xml;q=0.9, */*;q=0.8',
       },

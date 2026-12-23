@@ -14,12 +14,36 @@ Saving commits the change to GitHub, and the live site updates a minute or two l
 PDFs and images are uploaded from the same screens.
 
 **Writing from Substack** is copied in automatically every morning from
-<https://altaltperspective.substack.com>, full text included. To change a copied post
+<https://altaltperspective.substack.com>, full text included, by a daily job on Jacob's Mac
+(see "Substack copy" below). To change a copied post
 on this site without Substack overwriting it, untick **Keep in sync with Substack**
 on that post. To list a piece published somewhere else, add a Writing entry, fill in
 **Original link**, and tick **Link out instead of copying the text here**.
 
+## Substack copy
+
+Substack refuses its feed to GitHub's servers (403 Forbidden), so the copy runs on Jacob's Mac:
+a launch agent runs `scripts/mac-substack-sync.sh` every day at 9:17 a.m. (on waking, if the
+Mac was asleep). It copies new posts, commits only `src/content/writing/`, and pushes, which
+triggers a deploy. It stands aside when `main` has unpushed commits or the writing folder has
+uncommitted edits. Log: `~/Library/Logs/substack-sync.log`.
+
+Install or reinstall the launch agent:
+
+```sh
+cp scripts/com.jacobpeacock.substack-sync.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jacobpeacock.substack-sync.plist
+```
+
+Run it now: `launchctl kickstart gui/$(id -u)/com.jacobpeacock.substack-sync`.
+Remove it: `launchctl bootout gui/$(id -u)/com.jacobpeacock.substack-sync`, then delete the plist.
+
 ## Visitor counts
+
+Visits are counted only on www.jacobpeacock.com (not local previews). To leave out your own
+visits in a browser (phones included), open any page with `?notrack` on the end, e.g.
+<https://www.jacobpeacock.com/?notrack>; `?track` turns counting back on. Both just set or clear
+the `umami.disabled` flag in that browser, which a developer console can also do.
 
 Sign up for the free Hobby plan at <https://cloud.umami.is>, add a website with the domain `jacobpeacock.com`, and copy its **Website ID**. Paste that under **Site settings → Analytics website ID** in the dashboard and save; counts start once the site rebuilds. Umami sets no cookies, so no cookie banner is needed. GitHub Pages itself does not count visitors.
 
@@ -36,7 +60,8 @@ Sign up for the free Hobby plan at <https://cloud.umami.is>, add a website with 
 | Images | `public/images/` |
 | Page templates and styles | `src/pages/`, `src/components/`, `src/layouts/`, `src/styles/global.css` |
 | Dashboard setup | `.pages.yml` |
-| Build, deploy and daily Substack copy | `.github/workflows/deploy.yml`, `scripts/sync-substack.mjs` |
+| Build and deploy | `.github/workflows/deploy.yml` |
+| Daily Substack copy | `scripts/sync-substack.mjs`, `scripts/mac-substack-sync.sh`, `scripts/com.jacobpeacock.substack-sync.plist` |
 
 The fields each section accepts are defined in `src/content.config.ts`; the build
 fails with a clear message if an entry is missing something required.

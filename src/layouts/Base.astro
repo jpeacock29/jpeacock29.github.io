@@ -42,7 +42,19 @@ const url = new URL(path, Astro.site);
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <slot name="head" />
     {site.umami && (
-      <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={site.umami}></script>
+      <script is:inline>
+        // Opening any page with ?notrack stops Umami counting visits from this browser (for phones,
+        // which have no console); ?track turns counting back on. Umami reads the umami.disabled flag.
+        try {
+          const q = new URLSearchParams(location.search);
+          const msg = q.has('notrack') ? (localStorage.setItem('umami.disabled', '1'), 'Visits from this browser won’t be counted.')
+            : q.has('track') ? (localStorage.removeItem('umami.disabled'), 'Visits from this browser will be counted again.') : '';
+          if (msg) { history.replaceState(null, '', location.pathname + location.hash); alert(msg); }
+        } catch {}
+      </script>
+    )}
+    {site.umami && (
+      <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={site.umami} data-domains="www.jacobpeacock.com,jacobpeacock.com"></script>
     )}
   </head>
   <body class={isHome ? 'home' : undefined}>
